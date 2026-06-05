@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="../css/contact.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+       <!-- WHITE NAVBAR -->
+<nav class="th-navbar-white">
+    <a href="../index.html" class="th-navbar-logo">
+        <img src="../public/images/new-logo.png" class="th-logo-img"
+             onerror="this.style.display='none'; document.getElementById('logoFallbackWhite').style.display='block'">
+        <div class="th-logo-fallback" id="logoFallbackWhite" style="display:none;">TECH<span>HUB</span></div>
+    </a>
+    <div class="th-navbar-right">
+        <a href="../index.html" class="th-back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+        <button class="th-hamburger-white" id="hamburgerWhite" aria-label="Open Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- DARK NAVBAR — slides from top on hamburger click -->
+<nav class="th-navbar" id="navbarDark">
+    <div class="th-nav-wrapper">
+
+        <!-- Logo -->
+        <a href="../index.html" class="th-brand">
+            <img src="../public/images/White TECH-HUB Logo.png" alt="Logo" class="th-logo"
+                 onerror="this.style.display='none'; document.getElementById('logoFallbackDark').style.display='block'">
+            <div class="th-logo-fallback-dark" id="logoFallbackDark" style="display:none;">TECH<span>HUB</span></div>
+        </a>
+
+        <!-- Center Links -->
+        <ul class="th-menu-list">
+            <li><a href="../index.html" class="th-link">Home</a></li>
+            <li class="th-dropdown-wrapper">
+                <a href="#" class="th-link">
+                    Courses <i class="fa-solid fa-chevron-down th-icon"></i>
+                </a>
+                <ul class="th-dropdown-list">
+                    <li><a href="../pages/Freecourses.html">Free Courses</a></li>
+                    <li><a href="../pages/paidcourses.html">Paid Courses</a></li>
+                </ul>
+            </li>
+            <li><a href="./services/service.html" class="th-link">Services</a></li>
+            <li><a href="../pages/blog.html" class="th-link">Blogs</a></li>
+        </ul>
+
+        <!-- Right Links -->
+        <div class="th-menu-right">
+            <a href="../pages/career.html" class="th-link">Career</a>
+            <a href="../pages/e-library.html" class="th-link">E-Library</a>
+        </div>
+
+        <!-- Close Button -->
+        <button class="th-close-dark-btn" id="closeDarkBtn" aria-label="Close Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</nav>
+
+    <div class="th-mesh-bg"></div>
+
+    <section class="th-hero-section">
+        <h1>Connect with <span class="th-brand-name">Tech Hub</span></h1>
+        <p>Turning visionary ideas into innovative realities. Let's collaborate and build the future together.</p>
+    </section>
+
+    <div class="th-contact-wrapper">
+        <div class="th-info-panel">
+            <h2>Let's Talk!</h2>
+            
+            <div class="th-contact-item">
+                <div class="th-icon-box"><i class="fas fa-rocket"></i></div>
+                <div class="th-contact-text">
+                    <span>Location</span>
+                    <strong>Faisalabad, Pakistan</strong>
+                </div>
+            </div>
+
+            <div class="th-contact-item">
+                <div class="th-icon-box"><i class="fas fa-paper-plane"></i></div>
+                <div class="th-contact-text">
+                    <span>Drop an Email</span>
+                    <strong>hello@techhub.com</strong>
+                </div>
+            </div>
+
+            <div class="th-contact-item">
+                <div class="th-icon-box"><i class="fab fa-whatsapp"></i></div>
+                <div class="th-contact-text">
+                    <span>Quick Chat</span>
+                    <strong>+92 300 0000000</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="th-form-panel">
+            <h3>Send a Message</h3>
+            <form id="th-contactForm">
+                <div class="th-input-group">
+                    <input type="text" required>
+                    <label>Full Name</label>
+                </div>
+                <div class="th-input-group">
+                    <input type="email" required>
+                    <label>Email Address</label>
+                </div>
+                <div class="th-input-group">
+                    <textarea rows="4" required></textarea>
+                    <label>Project Details</label>
+                </div>
+                <button type="submit" class="th-btn-submit">
+                    Send Inquiry <i class="fas fa-chevron-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <a href="../index.html">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                        </a>
+                    </div>
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="../pages/About.html">About Us</a></li>
+                                <li><a href="../pages/contact.html">Contact Us</a></li>
+                                <li><a href="../pages/blog.html">Latest Blog</a></li>
+                                <li><a href="../pages/Campases.html">Our Compasses</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('th-contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.th-btn-submit');
+            btn.innerHTML = 'Sending... <i class="fas fa-circle-notch fa-spin"></i>';
+            
+            setTimeout(() => {
+                alert('Success! Message sent.');
+                btn.innerHTML = 'Send Inquiry <i class="fas fa-chevron-right"></i>';
+                this.reset();
+            }, 2000);
+        });
+
+        ////////////////navbar /////////////////////
+             /////////////navbar///////////////
+          const hamburgerWhite = document.getElementById('hamburgerWhite');
+const navbarDark = document.getElementById('navbarDark');
+const closeDarkBtn = document.getElementById('closeDarkBtn');
+
+hamburgerWhite.addEventListener('click', () => {
+    navbarDark.classList.add('th-open');
+});
+
+closeDarkBtn.addEventListener('click', () => {
+    navbarDark.classList.remove('th-open');
+});
+    </script>
+
+</body>
+</html>

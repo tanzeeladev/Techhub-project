@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs</title>
+    <link rel="stylesheet" href="../css/blog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+
+        /* Loading Spinner */
+        .th-loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            gap: 16px;
+            color: #aaa;
+        }
+
+        .th-loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(173, 10, 10, 0.2);
+            border-top-color: #ad0a0a;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .th-empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .th-empty-state i {
+            font-size: 3rem;
+            color: #ad0a0a;
+            opacity: 0.4;
+            margin-bottom: 16px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="th-site-body">
+
+    <!-- WHITE NAVBAR -->
+    <nav class="th-navbar-white">
+        <a href="../index.html" class="th-navbar-logo">
+            <img src="../public/images/new-logo.png" class="th-logo-img"
+                 onerror="this.style.display='none'; document.getElementById('logoFallbackWhite').style.display='block'">
+            <div class="th-logo-fallback" id="logoFallbackWhite" style="display:none;">TECH<span>HUB</span></div>
+        </a>
+        <div class="th-navbar-right">
+            <a href="../index.html" class="th-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+            <button class="th-hamburger-white" id="hamburgerWhite" aria-label="Open Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- DARK NAVBAR -->
+    <nav class="th-navbar" id="navbarDark">
+        <div class="th-nav-wrapper">
+            <a href="../index.html" class="th-brand">
+                <img src="../public/images/White TECH-HUB Logo.png" alt="Logo" class="th-logo"
+                     onerror="this.style.display='none'; document.getElementById('logoFallbackDark').style.display='block'">
+                <div class="th-logo-fallback-dark" id="logoFallbackDark" style="display:none;">TECH<span>HUB</span></div>
+            </a>
+
+            <ul class="th-menu-list">
+                <li><a href="../index.html" class="th-link">Home</a></li>
+                <li class="th-dropdown-wrapper">
+                    <a href="#" class="th-link">
+                        Courses <i class="fa-solid fa-chevron-down th-icon"></i>
+                    </a>
+                    <ul class="th-dropdown-list">
+                        <li><a href="../pages/Freecourses.html">Free Courses</a></li>
+                        <li><a href="../pages/paidcourses.html">Paid Courses</a></li>
+                    </ul>
+                </li>
+                <li><a href="../pages/services/service.html" class="th-link">Services</a></li>
+                <li><a href="../pages/blog.html" class="th-link th-active">Blogs</a></li>
+            </ul>
+
+            <div class="th-menu-right">
+                <a href="../pages/career.html" class="th-link">Career</a>
+                <a href="../pages/e-library.html" class="th-link">E-Library</a>
+            </div>
+
+            <button class="th-close-dark-btn" id="closeDarkBtn" aria-label="Close Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== INDEX PAGE ===================== -->
+    <div id="th-index-page-layout" class="th-primary-layout-container">
+
+        <section class="th-intro-hero-block th-reveal-anim">
+            <div class="th-hero-left-content">
+                <span class="th-hero-tagline">Engineering the future</span>
+                <h1 class="th-hero-headline">Digital<br><span>Elegance</span></h1>
+            </div>
+            <div class="th-hero-summary-box">
+                <p>We craft immersive digital experiences through advanced engineering and visionary design. Explore our
+                    latest architectural insights.</p>
+            </div>
+        </section>
+
+        <!-- ✅ DYNAMIC BLOGS LOAD HONGE YAHAN -->
+        <div class="th-main-articles-wrapper" id="blogsContainer">
+            <!-- Loading state -->
+            <div class="th-loading-state">
+                <div class="th-loading-spinner"></div>
+                <span>Loading blogs...</span>
+            </div>
+        </div>
+
+        <section class="th-performance-stats-row th-reveal-anim">
+            <div class="th-stat-item-box">
+                <h3>99.9%</h3>
+                <p>Uptime Guaranteed</p>
+            </div>
+            <div class="th-stat-item-box">
+                <h3>24M+</h3>
+                <p>Requests Processed</p>
+            </div>
+            <div class="th-stat-item-box">
+                <h3>150+</h3>
+                <p>Global Partners</p>
+            </div>
+        </section>
+
+        <section class="th-mission-statement-area th-reveal-anim">
+            <span class="th-group-subtitle">Our Philosophy</span>
+            <h2 class="th-mission-main-title">We believe that technology<br>should be as beautiful as it
+                is<br>functional.</h2>
+        </section>
+
+        <section class="th-dark-capability-block th-reveal-anim">
+            <div class="th-expertise-grid-layout">
+                <div class="th-capability-pill">⚡<h4>Cloud Native</h4><span>AWS / Azure</span></div>
+                <div class="th-capability-pill">🧠<h4>Neural Net</h4><span>PyTorch</span></div>
+                <div class="th-capability-pill">🔐<h4>Cyber Sec</h4><span>Zero Trust</span></div>
+                <div class="th-capability-pill">💎<h4>Design Systems</h4><span>React</span></div>
+            </div>
+        </section>
+
+        <section class="th-market-insight-block th-reveal-anim">
+            <span class="th-group-subtitle">Trending Now</span>
+            <div class="th-market-trends-grid">
+                <div class="th-trend-item-bar"><span>Web3 Infrastructure</span><strong>+12%</strong></div>
+                <div class="th-trend-item-bar"><span>Green Data Centers</span><strong>+45%</strong></div>
+                <div class="th-trend-item-bar"><span>Low-Code AI</span><strong>+28%</strong></div>
+                <div class="th-trend-item-bar"><span>Edge Computing</span><strong>+19%</strong></div>
+            </div>
+        </section>
+
+        <section class="th-subscriber-portal-box th-reveal-anim">
+            <span class="th-group-subtitle">Stay Ahead</span>
+            <h2>Get the weekly digest.</h2>
+            <p>The latest industry shifts, delivered to your inbox every Monday.</p>
+            <div class="th-capture-input-row">
+                <input type="email" placeholder="Enter your email address">
+                <button class="th-submit-action-btn">JOIN</button>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- ===================== DETAIL VIEW ===================== -->
+    <div id="th-post-immersive-view" class="th-primary-layout-container" style="display:none;">
+        <button class="th-exit-post-btn" onclick="closeDetailView()">← BACK TO INDEX</button>
+        <header class="th-detail-content-header">
+            <div class="th-detail-info-row">
+                <span id="th-display-category">CATEGORY</span>
+                <span>•</span>
+                <span id="th-display-date">—</span>
+            </div>
+            <h1 id="th-detail-main-heading"></h1>
+        </header>
+        <img id="th-display-hero-img" src="" class="th-detail-hero-media" onerror="this.style.display='none'">
+        <div class="th-detail-article-body" id="th-display-body-text"></div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <a href="../index.html">
+                            <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                        </a>
+                    </div>
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="../pages/about.html">About Us</a></li>
+                                <li><a href="../pages/contact.html">Contact Us</a></li>
+                                <li><a href="../pages/blog.html">Latest Blog</a></li>
+                                <li><a href="../pages/Campases.html">Our Compasses</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ============================================================
+        //  INTERSECTION OBSERVER — globally accessible
+        // ============================================================
+        let revealObserver;
+
+        function initRevealObserver() {
+            const intersectionOpts = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, intersectionOpts);
+
+            document.querySelectorAll('.th-reveal-anim').forEach(el => revealObserver.observe(el));
+        }
+
+        // ============================================================
+        //  DYNAMIC BLOG LOADING FROM DATABASE
+        // ============================================================
+
+        // ⚠️ Apne project structure ke hisaab se yeh path set karein
+        // Agar blog.html  →  pages/blog.html  hai aur admin folder root mein hai:
+        const API_URL = '../admin/get_blogs.php';
+
+        // Default fallback image agar blog ki image na ho
+        const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000';
+
+        async function loadBlogs() {
+            const container = document.getElementById('blogsContainer');
+
+            try {
+                const res = await fetch(API_URL);
+
+                if (!res.ok) throw new Error('Network response was not ok');
+
+                const data = await res.json();
+
+                if (!data.success || !data.blogs || data.blogs.length === 0) {
+                    container.innerHTML = `
+                        <div class="th-empty-state">
+                            <i class="fa-regular fa-newspaper"></i>
+                            <p>Abhi koi blog available nahi hai. Admin panel se blogs add karein.</p>
+                        </div>`;
+                    return;
+                }
+
+                container.innerHTML = ''; // Clear loading spinner
+
+                data.blogs.forEach(blog => {
+                    const imageUrl  = (blog.image_url && blog.image_url.trim() !== '') ? blog.image_url : DEFAULT_IMAGE;
+                    const summary   = (blog.summary && blog.summary.trim() !== '') ? blog.summary : 'Is blog ko parh kar aur jaanein.';
+                    const category  = (blog.category && blog.category.trim() !== '') ? blog.category : 'General';
+
+                    // Format date
+                    let formattedDate = '—';
+                    if (blog.created_at) {
+                        const d = new Date(blog.created_at);
+                        formattedDate = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    }
+
+                    const article = document.createElement('article');
+                    article.className = 'th-feature-post-card th-reveal-anim';
+                    article.innerHTML = `
+                        <div class="th-card-header-meta">
+                            <span class="th-post-category-label">${escapeHtml(category)}</span>
+                            <h2>${escapeHtml(blog.title)}</h2>
+                            <p>${escapeHtml(summary)}</p>
+                        </div>
+                        <div class="th-post-action-btn">→</div>
+                        <div class="th-card-visual-glow"></div>
+                    `;
+
+                    article.addEventListener('click', () => {
+                        openDetailView(category, blog.title, blog.content, imageUrl, formattedDate);
+                    });
+
+                    container.appendChild(article);
+                });
+
+                // Newly added cards ko observer se observe karein
+                container.querySelectorAll('.th-reveal-anim').forEach(el => revealObserver.observe(el));
+
+            } catch (err) {
+                console.error('Blog load error:', err);
+                container.innerHTML = `
+                    <div class="th-empty-state">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Blogs load nahi ho sake. Dobara try karein ya API path check karein.</p>
+                    </div>`;
+            }
+        }
+
+        // HTML injection se bachne ke liye
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ============================================================
+        //  SPA NAVIGATION — Blog Detail View
+        // ============================================================
+        function openDetailView(category, title, content, imageSrc, date) {
+            document.getElementById('th-index-page-layout').style.display = 'none';
+            document.getElementById('th-post-immersive-view').style.display = 'block';
+
+            document.getElementById('th-display-category').innerText = category.toUpperCase();
+            document.getElementById('th-detail-main-heading').innerText = title;
+            document.getElementById('th-display-date').innerText = date || '—';
+
+            // Content mein newlines ko paragraphs mein convert karein
+            const bodyEl = document.getElementById('th-display-body-text');
+            if (content) {
+                bodyEl.innerHTML = content
+                    .split('\n\n')
+                    .filter(p => p.trim())
+                    .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+                    .join('');
+            } else {
+                bodyEl.innerHTML = '<p>Content available nahi hai.</p>';
+            }
+
+            const imgEl = document.getElementById('th-display-hero-img');
+            imgEl.src = imageSrc;
+            imgEl.style.display = 'block';
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function closeDetailView() {
+            document.getElementById('th-index-page-layout').style.display = 'block';
+            document.getElementById('th-post-immersive-view').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // ============================================================
+        //  NAVBAR
+        // ============================================================
+        const hamburgerWhite = document.getElementById('hamburgerWhite');
+        const navbarDark     = document.getElementById('navbarDark');
+        const closeDarkBtn   = document.getElementById('closeDarkBtn');
+
+        hamburgerWhite.addEventListener('click', () => navbarDark.classList.add('th-open'));
+        closeDarkBtn.addEventListener('click',   () => navbarDark.classList.remove('th-open'));
+
+        // ============================================================
+        //  SCROLL TO TOP
+        // ============================================================
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================================
+        //  ON PAGE LOAD
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initRevealObserver();
+            loadBlogs();
+        });
+    </script>
+</body>
+
+</html>

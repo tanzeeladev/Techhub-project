@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing (AWS & Azure)</title>
+    <link rel="stylesheet" href="../css/cloud.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cc-dmc-video-container cc-dmc-hero-video-wrapper">
+        <video autoplay muted loop playsinline id="cc-dmc-bg-video">
+            <source src="../public/videos/cloud2.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <h1 class="cc-dmc-hero-title cc-dmc-main-heading" data-aos="fade-up" data-aos-duration="1000">
+        Cloud Computing <br>
+        AWS & Azure
+    </h1>
+
+    <div class="cc-dmc-content-container cc-dmc-hero-text-wrapper">
+        <p style="color: gray; margin-bottom: 25px; font-size: 1.1rem; font-weight: 300;" data-aos="fade-up"
+            data-aos-delay="200">
+            Master the infrastructure of the future.
+        </p>
+        <div data-aos="fade-up" data-aos-delay="400">
+            <a href="#cc-dmc-course-outline" class="cc-dmc-cta-btn cc-dmc-apply-btn">Apply Now</a>
+        </div>
+    </div>
+
+    <section id="cc-dmc-course-outline" class="cc-dmc-course-section">
+        <div class="cc-dmc-section-header" data-aos="fade-up">
+            <h2 class="cc-dmc-section-title">Course Outline</h2>
+            <p class="cc-dmc-section-subtitle">Comprehensive modules designed for beginners to professionals.</p>
+        </div>
+
+        <div class="cc-dmc-modules-grid">
+            <div class="cc-dmc-module-card cc-dmc-card-fundamentals" data-aos="fade-up" data-aos-delay="100">
+                <span class="cc-dmc-card-number">01</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">Cloud Fundamentals</h3>
+                    <p class="cc-dmc-module-desc">Understand IaaS, PaaS, SaaS models and the shift from CapEx to OpEx in
+                        IT.</p>
+                </div>
+            </div>
+
+            <div class="cc-dmc-module-card cc-dmc-card-aws" data-aos="fade-up" data-aos-delay="200">
+                <span class="cc-dmc-card-number">02</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">AWS Core Services</h3>
+                    <p class="cc-dmc-module-desc">Master EC2, S3, RDS, and VPC. Learn to architect secure applications
+                        on
+                        Amazon Web Services.</p>
+                </div>
+            </div>
+
+            <div class="cc-dmc-module-card cc-dmc-card-azure" data-aos="fade-up" data-aos-delay="300">
+                <span class="cc-dmc-card-number">03</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">Microsoft Azure</h3>
+                    <p class="cc-dmc-module-desc">Hands-on with Azure Virtual Machines, Active Directory (Entra ID), and
+                        Blob Storage.</p>
+                </div>
+            </div>
+
+            <div class="cc-dmc-module-card cc-dmc-card-devops" data-aos="fade-up" data-aos-delay="100">
+                <span class="cc-dmc-card-number">04</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">DevOps & Docker</h3>
+                    <p class="cc-dmc-module-desc">Containerize apps with Docker and orchestrate them with Kubernetes
+                        (EKS &
+                        AKS).</p>
+                </div>
+            </div>
+
+            <div class="cc-dmc-module-card cc-dmc-card-terraform" data-aos="fade-up" data-aos-delay="200">
+                <span class="cc-dmc-card-number">05</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">IaC (Terraform)</h3>
+                    <p class="cc-dmc-module-desc">Automate your infrastructure deployment across multiple cloud
+                        providers
+                        using Code.</p>
+                </div>
+            </div>
+
+            <div class="cc-dmc-module-card cc-dmc-card-security" data-aos="fade-up" data-aos-delay="300">
+                <span class="cc-dmc-card-number">06</span>
+                <div class="cc-dmc-card-content">
+                    <h3 class="cc-dmc-module-title">Cloud Security</h3>
+                    <p class="cc-dmc-module-desc">Implement IAM policies, firewalls, and compliance standards (GDPR) to
+                        secure data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cc-dmc-tools-section">
+        <div class="cc-dmc-section-header" data-aos="fade-up">
+            <h2 class="cc-dmc-section-title">Tools You Will Master</h2>
+            <p class="cc-dmc-section-subtitle">Hands-on experience with industry-standard software.</p>
+        </div>
+
+        <div class="cc-dmc-slider">
+            <div class="cc-dmc-slide-track">
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-aws">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+                        alt="AWS">
+                    <span>AWS</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-azure">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg" alt="Azure">
+                    <span>Azure</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-gcp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="GCP">
+                    <span>Google Cloud</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-docker">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg"
+                        alt="Docker">
+                    <span>Docker</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-k8s">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg"
+                        alt="Kubernetes">
+                    <span>Kubernetes</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-jenkins">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Jenkins_logo_with_title.svg"
+                        alt="Jenkins">
+                    <span>Jenkins</span>
+                </div>
+
+                <div class="cc-dmc-tool-item cc-dmc-stack-aws">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+                        alt="AWS">
+                    <span>AWS</span>
+                </div>
+                <div class="cc-dmc-tool-item cc-dmc-stack-azure">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg" alt="Azure">
+                    <span>Azure</span>
+                </div>
+                <div class="cc-dmc-tool-item cc-dmc-stack-gcp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="GCP">
+                    <span>Google Cloud</span>
+                </div>
+                <div class="cc-dmc-tool-item cc-dmc-stack-docker">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg"
+                        alt="Docker">
+                    <span>Docker</span>
+                </div>
+                <div class="cc-dmc-tool-item cc-dmc-stack-k8s">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg"
+                        alt="Kubernetes">
+                    <span>Kubernetes</span>
+                </div>
+                <div class="cc-dmc-tool-item cc-dmc-stack-jenkins">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Jenkins_logo_with_title.svg"
+                        alt="Jenkins">
+                    <span>Jenkins</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">Latest Blog</a></li>
+                                <li><a href="#">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/cloud.js"></script>
+
+    <script>
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

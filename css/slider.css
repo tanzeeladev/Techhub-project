@@ -1,0 +1,109 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fff;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    overflow-x: hidden;
+}
+
+.custom-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.partner-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.partner-heading {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: #717272;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    line-height: 1.4;
+}
+
+/* --- LOGO SLIDER PURE CSS --- */
+.logo-slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+    /* Extra logos chhupane ke liye */
+    position: relative;
+    padding: 20px 0;
+}
+
+.logo-track {
+    display: flex;
+    width: calc(250px * 14);
+    /* 250px per logo * total items */
+    animation: scroll 30s linear infinite;
+    /* Animation speed yahan se control hogi */
+}
+
+.logo-item {
+    width: 250px;
+    /* Har logo ki fixed width */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo-item img {
+    max-width: 150px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-item img:hover {
+    transform: scale(1.1);
+}
+
+/* Scroll Animation Keyframes */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-250px * 7));
+        /* Aadhe raste par reset (kyunki humne logos repeat kiye hain) */
+    }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .partner-heading {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+    }
+
+    .logo-item {
+        width: 180px;
+        /* Mobile par width kam */
+    }
+
+    .logo-track {
+        width: calc(180px * 14);
+        animation: scroll-mobile 20s linear infinite;
+    }
+}
+
+@keyframes scroll-mobile {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-180px * 7));
+    }
+}

@@ -1,0 +1,188 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: white;
+            overflow-x: hidden;
+        }
+
+        .hero-wrapper-main {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 60px 20px;
+        }
+
+        .hero-flex-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text-column {
+            flex: 1;
+            padding-right: 40px;
+            border-right: 1px solid #eee;
+        }
+
+        .hero-title-gradient {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff3a8a 0%, #000 23%, #00a8ff 50%, #000 77%, #ff3a8a 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 6s ease infinite, fadeInDown 1s ease;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-description-text {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-cta-link {
+            text-decoration: none;
+            color: #ad0a0a;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 5px;
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-cta-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: #ad0a0a;
+            transition: width 0.4s ease;
+        }
+
+        .hero-cta-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-stats-column {
+            flex: 1;
+            padding-left: 40px;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .hero-stat-card {
+            animation: zoomIn 0.8s ease both;
+        }
+
+        .hero-stat-card:nth-child(1),
+        .hero-stat-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .hero-stat-card:nth-child(3),
+        .hero-stat-card:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+
+        .hero-stat-value {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            display: block;
+        }
+
+        .hero-stat-description {
+            font-size: 0.85rem;
+            color: #777;
+            display: block;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 991px) {
+            .hero-flex-container {
+                flex-direction: column;
+            }
+
+            .hero-text-column {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding-right: 0;
+                padding-bottom: 30px;
+                margin-bottom: 30px;
+            }
+
+            .hero-stats-column {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }

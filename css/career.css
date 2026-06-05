@@ -1,0 +1,1079 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+:root {
+    --primary: #1e40af;
+    --secondary: #0ea5e9;
+    --accent: #0f172a;
+    --bg-light: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+     :root {
+    --primary-orange: #ad0a0a;
+    --white: #ffffff;
+    --dark-bg: #0a0a0a;
+    --nav-height: 100px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+        /* --- LAYOUT UTILITIES --- */
+.th-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+.th-h-100 {
+    height: 100%;
+}
+
+/* --- NAVBAR STYLING --- */
+.th-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.th-navbar.th-scrolled {
+    background-color: rgba(50, 50, 50, 0.98);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.th-nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-height);
+}
+
+/* LOGO */
+.th-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 100%;
+}
+
+.th-logo {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    transition: 0.3s ease;
+    display: block;
+    margin-top: 20px;
+}
+
+/* MENU WRAPPER */
+.th-menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+    height: 100%;
+}
+
+/* CENTER LINKS LIST */
+.th-menu-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    gap: 30px;
+    height: 100%;
+}
+
+.th-menu-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* LINKS STYLING */
+.th-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: auto;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.th-link:hover,
+.th-link.th-active {
+    color: var(--primary-orange);
+}
+
+/* Red Underline Animation */
+.th-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.th-link:hover::after,
+.th-link.th-active::after {
+    width: 100%;
+}
+
+/* Icon Spacing */
+.th-icon {
+    margin-left: 5px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+/* --- DROPDOWN --- */
+.th-dropdown-wrapper {
+    position: relative;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.th-dropdown-list {
+    position: absolute;
+    top: 80%;
+    left: 0;
+    background-color: rgba(10, 10, 10, 0.95);
+    min-width: 180px;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1100;
+}
+
+.th-dropdown-list li a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--white);
+    text-decoration: none;
+    transition: 0.2s;
+    height: auto;
+    text-transform: none;
+}
+
+.th-dropdown-list li a:hover {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.th-dropdown-wrapper:hover .th-dropdown-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.th-dropdown-wrapper:hover .th-icon {
+    transform: rotate(180deg);
+}
+
+/* --- HAMBURGER BUTTON --- */
+.th-mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+/* --- NEW ANIMATION STYLES --- */
+
+/* Initial Hero Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.th-animate-hero {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.th-delay-1 {
+    animation-delay: 0.2s;
+}
+
+.th-delay-2 {
+    animation-delay: 0.4s;
+}
+
+/* Scroll Reveal Animation */
+.th-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.th-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Cinematic Hero Section --- */
+.th-hero-section {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+    text-align: center;
+}
+
+.th-hero-bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+    object-fit: cover;
+}
+
+.th-hero-color-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(15, 23, 42, 0.85), rgba(30, 64, 175, 0.4));
+    z-index: -1;
+}
+
+.th-hero-inner-content {
+    padding: 20px;
+    max-width: 900px;
+}
+
+.th-hero-section h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    opacity: 0;
+    margin-top: 10%;
+    /* Handled by animation */
+}
+
+.th-hero-section h1 span {
+    color: var(--secondary);
+}
+
+.th-hero-section p {
+    font-size: 1.2rem;
+    opacity: 0;
+    /* Handled by animation */
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Stats Bar --- */
+.th-stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.th-stat-card {
+    background: var(--white);
+    padding: 15px 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- Sections Shared Layout --- */
+.th-sp-80 {
+    padding: 80px 20px;
+}
+
+.th-main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.th-section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.th-section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* --- Hiring Process --- */
+.th-process-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.th-process-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.th-process-text {
+    width: 45%;
+}
+
+.th-step-ghost-number {
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(30, 64, 175, 0.1);
+    line-height: 1;
+    margin-bottom: -40px;
+    display: block;
+}
+
+.th-process-text h3 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.th-process-visual {
+    width: 45%;
+    height: 300px;
+    background: var(--white);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    font-size: 4.5rem;
+    transition: 0.4s ease;
+}
+
+.th-process-visual i {
+    transition: 0.3s ease;
+}
+
+.th-process-row:hover .th-process-visual i {
+    transform: scale(1.1);
+}
+
+/* --- Jobs Grid --- */
+.th-jobs-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.th-job-listing-card {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.th-job-listing-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary);
+    box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
+}
+
+.th-category-badge {
+    padding: 6px 14px;
+    background: #eff6ff;
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 15px;
+}
+
+.th-availability-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.th-job-meta-info {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.th-action-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+.th-action-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+/* --- Modal Styles --- */
+.th-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+}
+
+.th-modal-box {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 24px;
+    width: 95%;
+    max-width: 650px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: thModalSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+@keyframes thModalSlide {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.th-modal-close-trigger {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.th-modal-close-trigger:hover {
+    color: var(--danger);
+}
+
+/* --- Form Styles --- */
+.th-form-grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.th-form-field {
+    text-align: left;
+}
+
+.th-form-full-width {
+    grid-column: span 2;
+}
+
+.th-form-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--accent);
+}
+
+.th-form-field input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-light);
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.th-form-field input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+}
+
+/* --- Success Message --- */
+#th-success-feedback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.th-success-icon-container {
+    width: 80px;
+    height: 80px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: thIconPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes thIconPop {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.th-success-headline {
+    color: var(--accent);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.th-success-subline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+.th-submission-summary {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: 15px 25px;
+    width: 100%;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.th-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    font-size: 0.85rem;
+}
+
+.th-summary-label {
+    color: var(--text-muted);
+}
+
+.th-summary-value {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.th-perk-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.th-perk-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+.th-perk-icon {
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.th-faq-card {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px;
+}
+
+.th-faq-card h4 {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.th-banner-cta {
+    background: linear-gradient(135deg, var(--accent) 0%, #1e293b 100%);
+    color: white;
+    border-radius: 30px;
+    padding: 80px 40px;
+    text-align: center;
+    margin: 40px auto 80px;
+}
+
+.th-banner-cta h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.th-primary-cta-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 40px;
+    background: var(--secondary);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.th-primary-cta-btn:hover {
+    transform: scale(1.05);
+    background: var(--white);
+    color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+    .th-hero-section h1 {
+        font-size: 2.8rem;
+    }
+
+    .th-process-row,
+    .th-process-row:nth-child(even) {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .th-process-text,
+    .th-process-visual {
+        width: 100%;
+    }
+
+    .th-process-visual {
+        margin-top: 30px;
+        height: 200px;
+    }
+
+    .th-form-grid-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .th-form-full-width {
+        grid-column: span 1;
+    }
+}
+        /* Add flexbox structure to job cards */
+        .th-job-listing-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .th-card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .th-card-content p {
+            margin-bottom: 20px;
+            flex: 1; /* This allows the description to take available space */
+        }
+
+        .th-button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: auto; /* Push buttons to bottom */
+        }
+
+        .th-action-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .th-apply-btn {
+            background: #1e40af;
+            color: white;
+        }
+
+        .th-apply-btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .th-view-btn {
+            background-color: #0284c7;
+            color: #e0f2fe;
+            border: 2px solid #bae6fd;
+            white-space: nowrap;
+        }
+
+        .th-view-btn:hover {
+            background: #0ea5e9;
+            color: white;
+            border-color: #0ea5e9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Job Details Modal Styles - REDESIGNED */
+        .th-details-content {
+            display: none;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .th-details-content.active {
+            display: flex;
+        }
+
+        .th-detail-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+            padding: 40px 35px;
+            border-radius: 20px 20px 0 0;
+            margin: -40px -40px 0 -40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .th-detail-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .th-detail-header h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .th-detail-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .th-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .th-meta-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .th-meta-item i {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .th-detail-section {
+            background: white;
+            padding: 30px 35px;
+            margin: 0;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .th-detail-section:hover {
+            background: #f8fafc;
+        }
+
+        .th-detail-section:last-of-type {
+            border-bottom: none;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .th-detail-section h4 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .th-detail-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, transparent);
+            border-radius: 2px;
+        }
+
+        .th-detail-section h4::before {
+            content: "●";
+            color: #3b82f6;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .th-detail-section p {
+            color: #475569;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            font-weight: 400;
+            padding-left: 5px;
+        }
+
+        .th-detail-section ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .th-detail-section ul li {
+            padding: 14px 18px 14px 50px;
+            position: relative;
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 3px solid #3b82f6;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        .th-detail-section ul li:hover {
+            background: #eff6ff;
+            border-left-color: #1e40af;
+            transform: translateX(5px);
+        }
+
+        .th-detail-section ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .th-apply-from-details {
+            width: 100%;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .th-apply-from-details::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .th-apply-from-details:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .th-apply-from-details:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30, 64, 175, 0.4);
+        }
+
+        .th-back-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 14px 24px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        .th-back-btn:hover {
+            background: white;
+            border-color: #cbd5e1;
+            color: #475569;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Modal scrollbar styling */
+        .th-modal-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .th-modal-box::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .th-modal-box::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 10px;
+        }
+
+        .th-modal-box::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }

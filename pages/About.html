@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="thic-hero-banner">
+            <nav class="th-navbar">
+        <div class="th-container th-nav-wrapper">
+
+            <a href="../index.html" class="th-brand">
+                <img src="../public/logo/White TECH-HUB Logo.png" alt="Logo" class="th-logo">
+            </a>
+
+            <button class="th-mobile-btn" id="th-mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="th-menu-container" id="th-nav-links">
+                <ul class="th-menu-list">
+                    <li><a href="../index.html" class="th-link">Home</a></li>
+
+                    <li class="th-dropdown-wrapper">
+                        <a href="#" class="th-link">
+                            Courses <i class="fa-solid fa-chevron-down th-icon"></i>
+                        </a>
+                        <ul class="th-dropdown-list">
+                            <li><a href="../pages/Freecourses.html">Free Courses</a></li>
+                            <li><a href="../pages/paidcourses.html">Paid Courses</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="../pages/services/service.html" class="th-link">Services</a></li>
+                    <li><a href="../pages/Offer.html" class="th-link">Offers</a></li>
+                    <li><a href="../pages/blog.html" class="th-link">Blogs</a></li>
+                </ul>
+
+                <div class="th-menu-right">
+                    <a href="../pages/career.html" class="th-link">Career</a>
+                    <a href="../pages/e-library.html" class="th-link" style="margin-left: 20px;">E-Library</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+        <div class="thic-hero-overlay"></div>
+        <div class="thic-hero-text">
+            <h1 class="thic-reveal">ABOUT <span>US</span></h1>
+            <p class="thic-reveal">Empowering Faisalabad's Tech Future</p>
+        </div>
+    </section>
+
+    <div class="thic-main-container">
+        <div class="thic-intro-box thic-reveal">
+            <h2>Innovation Meets Education</h2>
+            <p>We are a hybrid Tech Ecosystem dedicated to building world-class software and training the next
+                generation of digital leaders in Pakistan.</p>
+        </div>
+
+        <section class="thic-values-section thic-reveal">
+            <h2>Our Core <span>Values</span></h2>
+            <div class="thic-values-grid">
+                <div class="thic-value-card"><i class="fas fa-gem"></i>
+                    <h4>Quality First</h4>
+                    <p>We never compromise on standards.</p>
+                </div>
+                <div class="thic-value-card"><i class="fas fa-users-cog"></i>
+                    <h4>Collaboration</h4>
+                    <p>Teamwork is our secret of success.</p>
+                </div>
+                <div class="thic-value-card"><i class="fas fa-lightbulb"></i>
+                    <h4>Innovation</h4>
+                    <p>Modern tech is our greatest asset.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="thic-services-grid">
+            <div class="thic-about-card thic-software-card thic-reveal">
+                <i class="fas fa-laptop-code" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <h3>Software House</h3>
+                <p>Providing end-to-end digital solutions, combining innovation, scalability, and intelligent
+                    technologies.</p>
+            </div>
+            <div class="thic-about-card thic-institute-card thic-reveal">
+                <i class="fas fa-user-graduate"
+                    style="font-size: 3rem; color: var(--primary-red); margin-bottom: 15px;"></i>
+                <h3>Training Institute</h3>
+                <p>Bridging the skill gap with industry-led bootcamps and hands-on mentorship from professionals.</p>
+                <div class="thic-stats-grid">
+                    <div class="thic-stat-item">
+                        <h4 class="thic-counter" data-target="500">0</h4>
+                        <p>Projects</p>
+                    </div>
+                    <div class="thic-stat-item">
+                        <h4 class="thic-counter" data-target="2000">0</h4>
+                        <p>Students</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="thic-achievements-section thic-reveal">
+        <div class="thic-main-container">
+            <h2>Our <span>Milestones</span></h2>
+            <div class="thic-achieve-grid">
+                <div class="thic-achieve-card"><i class="fas fa-award"></i>
+                    <h4>Industry Recognized</h4>
+                    <p>Faisalabad's most trusted platform.</p>
+                </div>
+                <div class="thic-achieve-card"><i class="fas fa-users"></i>
+                    <h4>Thriving Community</h4>
+                    <p>1000+ developers connected.</p>
+                </div>
+                <div class="thic-achieve-card"><i class="fas fa-check-double"></i>
+                    <h4>99% Success Rate</h4>
+                    <p>Graduates in top-tier firms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="thic-vision-section thic-reveal">
+        <div class="thic-main-container">
+            <div class="thic-vision-header">
+                <h2>Our Strategic <span>Future</span></h2>
+                <p>The foundation of our dedication and the goals we strive to achieve every day.</p>
+            </div>
+            <div class="thic-vision-grid">
+                <div class="thic-vision-box">
+                    <h3>Our Mission</h3>
+                    <p>To equip the youth of Pakistan with world-class digital skills, empowering them to compete and
+                        excel globally.</p>
+                </div>
+                <div class="thic-vision-box">
+                    <h3>Our Vision</h3>
+                    <p>To transform Pakistan into a global tech hub by empowering every household with diverse,
+                        future-ready digital skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="thic-process-section thic-reveal">
+        <div class="thic-main-container">
+            <h2>How We <span>Empower You</span></h2>
+            <div class="thic-process-grid">
+                <div class="thic-process-step">
+                    <div class="thic-step-num">
+                        <svg class="thic-progress-ring" width="90" height="90">
+                            <circle class="thic-progress-ring__circle" stroke="var(--primary-red)" stroke-width="5"
+                                fill="transparent" r="40" cx="45" cy="45" />
+                        </svg>
+                        01
+                    </div>
+                    <h4>Skill Up</h4>
+                    <p>Learn trending tech.</p>
+                </div>
+                <div class="thic-process-step">
+                    <div class="thic-step-num">
+                        <svg class="thic-progress-ring" width="90" height="90">
+                            <circle class="thic-progress-ring__circle" stroke="var(--primary-red)" stroke-width="5"
+                                fill="transparent" r="40" cx="45" cy="45" />
+                        </svg>
+                        02
+                    </div>
+                    <h4>Practice</h4>
+                    <p>Industry projects.</p>
+                </div>
+                <div class="thic-process-step">
+                    <div class="thic-step-num">
+                        <svg class="thic-progress-ring" width="90" height="90">
+                            <circle class="thic-progress-ring__circle" stroke="var(--primary-red)" stroke-width="5"
+                                fill="transparent" r="40" cx="45" cy="45" />
+                        </svg>
+                        03
+                    </div>
+                    <h4>Deliver</h4>
+                    <p>Quality solutions.</p>
+                </div>
+                <div class="thic-process-step">
+                    <div class="thic-step-num">
+                        <svg class="thic-progress-ring" width="90" height="90">
+                            <circle class="thic-progress-ring__circle" stroke="var(--primary-red)" stroke-width="5"
+                                fill="transparent" r="40" cx="45" cy="45" />
+                        </svg>
+                        04
+                    </div>
+                    <h4>Succeed</h4>
+                    <p>Career growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="thic-tech-section thic-reveal">
+        <div class="thic-main-container">
+            <h2>Expertise in <span>Modern Tech</span></h2>
+            <div class="thic-slider-wrapper">
+                <div class="thic-slide-track">
+                    <div class="thic-slide"><i class="fab fa-react"></i> React.js</div>
+                    <div class="thic-slide"><i class="fab fa-node-js"></i> Node.js</div>
+                    <div class="thic-slide"><i class="fab fa-python"></i> Python</div>
+                    <div class="thic-slide"><i class="fab fa-laravel"></i> Laravel</div>
+                    <div class="thic-slide"><i class="fab fa-wordpress"></i> WordPress</div>
+                    <div class="thic-slide"><i class="fab fa-react"></i> React.js</div>
+                    <div class="thic-slide"><i class="fab fa-node-js"></i> Node.js</div>
+                    <div class="thic-slide"><i class="fab fa-python"></i> Python</div>
+                    <div class="thic-slide"><i class="fab fa-laravel"></i> Laravel</div>
+                    <div class="thic-slide"><i class="fab fa-wordpress"></i> WordPress</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="thic-announcement-section thic-reveal">
+        <div class="thic-main-container">
+            <div class="thic-announcement-box">
+                <h2>Join the <span>Tech Revolution</span></h2>
+                <p>Stay tuned for our upcoming advanced bootcamps and innovative software releases.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li class="th-active"><a href="../pages/About.html">About Us</a></li>
+                                <li><a href="../pages/contact.html">Contact Us</a></li>
+                                <li><a href="../pages/blog.html">Latest Blog</a></li>
+                                <li><a href="../pages/Campases.html">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        function thic_reveal() {
+            var reveals = document.querySelectorAll(".thic-reveal");
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add("active");
+                    if (el.querySelector('.thic-counter')) thic_startCounters(el);
+                    if (el.classList.contains('thic-process-section')) el.classList.add("active");
+                }
+            });
+        }
+
+        function thic_startCounters(container) {
+            container.querySelectorAll('.thic-counter').forEach(counter => {
+                if (counter.innerText === "0") {
+                    const target = +counter.getAttribute('data-target');
+                    const update = () => {
+                        const count = +counter.innerText.replace('+', '');
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + target / 50);
+                            setTimeout(update, 30);
+                        } else {
+                            counter.innerText = target + "+";
+                        }
+                    };
+                    update();
+                }
+            });
+        }
+
+        window.addEventListener("scroll", thic_reveal);
+        window.addEventListener("load", thic_reveal);
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

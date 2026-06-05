@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/offer.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+<div class="th-container" id="main-content">
+  <!-- WHITE NAVBAR -->
+<nav class="th-navbar-white">
+    <a href="../index.html" class="th-navbar-logo">
+        <img src="../public/images/new-logo.png" class="th-logo-img"
+             onerror="this.style.display='none'; document.getElementById('logoFallbackWhite').style.display='block'">
+        <div class="th-logo-fallback" id="logoFallbackWhite" style="display:none;">TECH<span>HUB</span></div>
+    </a>
+    <div class="th-navbar-right">
+        <a href="../index.html" class="th-back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+        <button class="th-hamburger-white" id="hamburgerWhite" aria-label="Open Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- DARK NAVBAR — slides from top on hamburger click -->
+<nav class="th-navbar" id="navbarDark">
+    <div class="th-nav-wrapper">
+
+        <!-- Logo -->
+        <a href="../index.html" class="th-brand">
+            <img src="../public/images/White TECH-HUB Logo.png" alt="Logo" class="th-logo"
+                 onerror="this.style.display='none'; document.getElementById('logoFallbackDark').style.display='block'">
+            <div class="th-logo-fallback-dark" id="logoFallbackDark" style="display:none;">TECH<span>HUB</span></div>
+        </a>
+
+        <!-- Center Links -->
+        <ul class="th-menu-list">
+            <li><a href="../index.html" class="th-link ">Home</a></li>
+            <li class="th-dropdown-wrapper">
+                <a href="#" class="th-link">
+                    Courses <i class="fa-solid fa-chevron-down th-icon"></i>
+                </a>
+                <ul class="th-dropdown-list">
+                    <li><a href="../pages/Freecourses.html">Free Courses</a></li>
+                    <li><a href="../pages/paidcourses.html">Paid Courses</a></li>
+                </ul>
+            </li>
+            <li><a href="../pages/services/service.html" class="th-link">Services</a></li>
+            <li><a href="../pages/Offer.html" class="th-link th-active">Offers</a></li>
+            <li><a href="../pages/blog.html" class="th-link">Blogs</a></li>
+        </ul>
+
+        <!-- Right Links -->
+        <div class="th-menu-right">
+            <a href="../pages/career.html" class="th-link">Career</a>
+            <a href="../pages/e-library.html" class="th-link">E-Library</a>
+        </div>
+
+        <!-- Close Button -->
+        <button class="th-close-dark-btn" id="closeDarkBtn" aria-label="Close Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</nav>
+    <span class="th-offers-subtitle">OFFERS</span>
+    <h1 class="offer-heading">All Affordable Web Design Offers</h1>
+
+    <div class="th-pricing-grid">
+        <script>
+            const services = [
+                "Ongoing Maintenance & Security", "One Time Security Check", "Website Revamp & SEO Boost",
+                "Custom UI/UX Design", "E-Commerce Solution", "Web App Development",
+                "Advanced SEO Strategy", "Landing Page Design", "Logo & Branding"
+            ];
+            const prices = ["$60", "$300", "$550", "$400", "$1200", "$1500", "$250", "$150", "$200"];
+
+            services.forEach((s, i) => {
+                document.write(`
+                    <div class="th-card">
+                        <div style="width:50px; height:50px; margin-bottom:20px; color:#38bdf8;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                        </div>
+                        <h3 class="offer-subheading">${s}</h3>
+                        <p style="font-size:11px; font-weight:800; color:#94a3b8; margin-bottom:8px; text-transform:uppercase;">Starting From</p>
+                        <div class="th-price-tag">${prices[i]}</div>
+                        <ul class="th-features">
+                            <li>Premium Quality Work</li>
+                            <li>24/7 Professional Support</li>
+                            <li>Mobile Responsive Design</li>
+                            <li>Agreed Time Delivery</li>
+                        </ul>
+                        <button class="th-get-offer-btn" onclick="openModal()">Get Offer</button>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+</div>
+
+<div class="th-modal-overlay" id="modalOverlay">
+    <div class="th-modal-content">
+        <form id="offerForm" onsubmit="handleFormSubmit(event)">
+            <h2 style="margin-bottom: 25px; font-weight: 800;">GET STARTED</h2>
+            <input type="text" id="userName" placeholder="Your Name" required>
+            <input type="email" id="userEmail" placeholder="Email Address" required>
+            <button type="submit" class="th-submit-btn">SUBMIT REQUEST</button>
+        </form>
+
+        <div id="th-success-container">
+            <div class="th-check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <div class="th-success-text">Success!</div>
+            <p style="color: #64748b; margin-top: 10px; font-weight: 500;">We will contact you soon.</p>
+        </div>
+    </div>
+</div>
+
+ <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <a href="../index.html">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                        </a>
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="../pages/About.html">About Us</a></li>
+                                <li><a href="../pages/contact.html">Contact Us</a></li>
+                                <li><a href="../pages/blog.html">Latest Blog</a></li>
+                                <li><a href="../pages/Campases.html">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+<script>
+    const modal = document.getElementById('modalOverlay');
+    const form = document.getElementById('offerForm');
+    const successMsg = document.getElementById('th-success-container');
+
+    function openModal() {
+        modal.classList.add('th-active');
+        form.style.display = 'block';
+        successMsg.style.display = 'none';
+    }
+
+    function closeModal() {
+        modal.classList.remove('th-active');
+    }
+
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        form.style.display = 'none';
+        successMsg.style.display = 'flex';
+        setTimeout(() => {
+            closeModal();
+        }, 3000);
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+
+    /////////////////////navbar//////////////
+    const hamburgerWhite = document.getElementById('hamburgerWhite');
+    const navbarDark = document.getElementById('navbarDark');
+    const closeDarkBtn = document.getElementById('closeDarkBtn');
+
+    hamburgerWhite.addEventListener('click', () => {
+        navbarDark.classList.add('th-open');
+    });
+
+    closeDarkBtn.addEventListener('click', () => {
+        navbarDark.classList.remove('th-open');
+    });
+
+    // Scroll to Top Button
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>

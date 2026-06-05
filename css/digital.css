@@ -1,0 +1,308 @@
+/* --- CSS Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- Video Section --- */
+.dmc-video-container {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#dmc-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+/* --- Content Section --- */
+.dmc-content-container {
+    position: relative;
+    background-color: #ffffff;
+    height: 50vh;
+    padding-left: 8%;
+    padding-top: 70px;
+}
+
+/* --- Main Title (Fixed Position) --- */
+.dmc-hero-title {
+    position: absolute;
+    top: 57vh;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 10;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    font-weight: 400;
+}
+
+/* --- Button Styling --- */
+.dmc-cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 45px;
+    background-color: #1a1a1a;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.dmc-cta-btn:hover {
+    background-color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- COURSE OUTLINE SECTION CSS --- */
+.dmc-course-section {
+    padding: 0 8% 100px 8%;
+    background-color: #ffffff;
+}
+
+.dmc-section-header {
+    margin-bottom: 60px;
+    margin-top: 20px;
+}
+
+.dmc-section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    /* color: #1a1a1a; */
+    color: #077070;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.dmc-section-subtitle {
+    font-size: 1rem;
+    color: gray;
+    /* max-width: 600px; */
+    text-align: center;
+}
+
+/* Grid Layout */
+.dmc-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Card Design */
+.dmc-module-card {
+    background-color: #f9f9f9;
+    padding: 40px 30px;
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.4s ease;
+    cursor: default;
+    overflow: hidden;
+    border: 1px solid transparent;
+}
+
+/* Number Styling */
+.dmc-card-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 4rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    line-height: 1;
+    transition: 0.4s;
+    z-index: 1;
+}
+
+.dmc-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.dmc-module-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #000;
+    transition: 0.4s;
+}
+
+.dmc-module-desc {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    transition: 0.4s;
+}
+
+/* --- Hover Effects --- */
+.dmc-module-card:hover {
+    background-color: #077070;
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dmc-module-card:hover .dmc-module-title {
+    color: #fff;
+}
+
+.dmc-module-card:hover .dmc-module-desc {
+    color: #fff;
+}
+
+.dmc-module-card:hover .dmc-card-number {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+
+/* =========================================
+           NEW: TOOLS SECTION CSS
+           ========================================= */
+.dmc-tools-section {
+    padding: 80px 8%;
+    background-color: #f4f4f4;
+    /* Light Grey Background */
+    text-align: center;
+}
+
+.dmc-tools-section .dmc-section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Subtitle fix for center alignment */
+.dmc-tools-section .dmc-section-subtitle {
+    margin: 0 auto;
+}
+
+.dmc-tools-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 60px;
+    /* Space between logos */
+    margin-top: 50px;
+}
+
+.dmc-tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.3s;
+    opacity: 0.6;
+    filter: grayscale(100%);
+    /* Black and White initially */
+    cursor: pointer;
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+.dmc-tool-item img {
+    height: 50px;
+    /* Fixed height for logos */
+    margin-bottom: 15px;
+    width: auto;
+}
+
+.dmc-tool-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Tool Hover Effect - Color comes back */
+.dmc-tool-item:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .dmc-hero-title {
+        font-size: 2.5rem;
+        top: 50vh;
+        left: 5%;
+    }
+
+    .dmc-video-container {
+        height: 50vh;
+    }
+
+    .dmc-content-container {
+        padding-top: 80px;
+        padding-left: 5%;
+        height: auto;
+        padding-bottom: 50px;
+    }
+
+    .dmc-course-section {
+        padding: 40px 5%;
+    }
+
+    /* Tools Mobile adjustments */
+    .dmc-tools-grid {
+        gap: 40px;
+    }
+
+    .dmc-tools-section {
+        padding: 60px 5%;
+    }
+}
+
+/* =========================================
+           NEW: ANIMATION CLASSES (Unique Names)
+           ========================================= */
+.dmc-hidden {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.dmc-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* Staggered delay for child elements */
+.dmc-module-card:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.dmc-module-card:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.dmc-module-card:nth-child(4) {
+    transition-delay: 100ms;
+}
+
+.dmc-module-card:nth-child(5) {
+    transition-delay: 200ms;
+}
+
+.dmc-module-card:nth-child(6) {
+    transition-delay: 300ms;
+}

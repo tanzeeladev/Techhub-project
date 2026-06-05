@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/e-library.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <aside class="th-sidebar">
+        <div class="th-nav-item th-active" data-filter="all">
+            <div class="th-nav-icon"><i class="fas fa-home"></i></div>
+            <span class="th-nav-label">Home</span>
+        </div>
+        <div class="th-nav-item" data-filter="books">
+            <div class="th-nav-icon"><i class="fas fa-book"></i></div>
+            <span class="th-nav-label">Books</span>
+        </div>
+        <div class="th-nav-item" data-filter="research">
+            <div class="th-nav-icon"><i class="fas fa-flask"></i></div>
+            <span class="th-nav-label">Research</span>
+        </div>
+    </aside>
+
+    <main class="th-main-content">
+
+        <!-- ─── HERO BANNER WITH SEARCH BAR INSIDE ─── -->
+        <div class="th-hero-banner">
+            <div class="th-hero-content">
+                <div class="th-hero-badge">
+                    <i class="fas fa-book-open"></i>
+                    Premium Digital Library
+                </div>
+                <h2>TechHub Faisalabad <span> E-library</span></h2>
+                <p>Explore curated books, research papers &amp; guides across Web Dev, AI, Design, Marketing and more.</p>
+                <div class="th-hero-stats">
+                    <div class="th-hero-stat">
+                        <strong>23+</strong>
+                        <span>Resources</span>
+                    </div>
+                    <div class="th-hero-divider"></div>
+                    <div class="th-hero-stat">
+                        <strong>5</strong>
+                        <span>Categories</span>
+                    </div>
+                    <div class="th-hero-divider"></div>
+                    <div class="th-hero-stat">
+                        <strong>Free</strong>
+                        <span>Access</span>
+                    </div>
+                </div>
+
+                <!-- Search Bar inside Hero -->
+                <div class="th-hero-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="find" placeholder="Search resources, authors..." oninput="search()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Navbar -->
+        <nav class="th-cat-nav" id="catNav">
+            <button class="th-cat-btn th-all-btn th-active" data-cat="all">
+                <i class="fas fa-th-large"></i>
+                <span class="th-label">All</span>
+                <span class="th-count-badge" id="cnt-all">0</span>
+            </button>
+            <button class="th-cat-btn" data-cat="webdev">
+                <i class="fas fa-code"></i>
+                <span class="th-label">Web Development</span>
+                <span class="th-count-badge" id="cnt-webdev">0</span>
+            </button>
+            <button class="th-cat-btn" data-cat="graphics">
+                <i class="fas fa-pen-nib"></i>
+                <span class="th-label">Graphics Designing</span>
+                <span class="th-count-badge" id="cnt-graphics">0</span>
+            </button>
+            <button class="th-cat-btn" data-cat="marketing">
+                <i class="fas fa-bullhorn"></i>
+                <span class="th-label">Digital Marketing &amp; SEO</span>
+                <span class="th-count-badge" id="cnt-marketing">0</span>
+            </button>
+            <button class="th-cat-btn" data-cat="ai">
+                <i class="fas fa-brain"></i>
+                <span class="th-label">AI</span>
+                <span class="th-count-badge" id="cnt-ai">0</span>
+            </button>
+            <button class="th-cat-btn" data-cat="data">
+                <i class="fas fa-chart-bar"></i>
+                <span class="th-label">Data Analysis</span>
+                <span class="th-count-badge" id="cnt-data">0</span>
+            </button>
+        </nav>
+
+        <div class="th-list-container" id="lib"></div>
+    </main>
+
+    <!-- Modal Popup -->
+    <div class="th-modal-overlay" id="modal" onclick="closeModalOutside(event)">
+        <div class="th-modal-box">
+            <button class="th-modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="th-modal-icon" id="modal-icon"><i class="fas fa-book-open"></i></div>
+            <h2 id="modal-title">Resource Title</h2>
+            <div class="th-modal-author"><i class="fas fa-user-circle"></i> <span id="modal-author">Author</span></div>
+            <div class="th-modal-meta">
+                <span class="th-modal-meta-chip th-type"><i class="fas fa-tag"></i> <span id="modal-type">Book</span></span>
+                <span class="th-modal-meta-chip th-date"><i class="fas fa-calendar"></i> <span id="modal-date">Date</span></span>
+            </div>
+            <div class="th-modal-link-row">
+                <i class="fas fa-link"></i>
+                <input type="text" id="modal-link-input" placeholder="Paste resource link here..." />
+            </div>
+            <div class="th-modal-actions">
+                <button class="th-btn-primary" onclick="openResource()">
+                    <i class="fas fa-external-link-alt"></i> Open Resource
+                </button>
+                <button class="th-btn-secondary" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+   <script src="../js/library.js"></script>
+
+    <script>
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Details - Tech Hub</title>
+    <link rel="stylesheet" href="../css/career.css">
+    <style>
+        .details-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .job-header {
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .apply-form-section {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="details-container">
+        <div class="job-header">
+            <h1 id="job-title">Job Title Loading...</h1>
+            <p><strong>Location:</strong> Faisalabad | <strong>Type:</strong> Full-time</p>
+        </div>
+
+        <div class="job-description">
+            <h3>Role Overview</h3>
+            <p>Hum ek aise mentor ki talash mein hain jo students ko modern industry standards ke mutabiq sikha sakay.
+            </p>
+
+            <h3>Key Responsibilities</h3>
+            <ul>
+                <li>Hands-on coding sessions conduct karna.</li>
+                <li>Students ke projects ko review karna.</li>
+                <li>Latest technology trends par workshops dena.</li>
+            </ul>
+        </div>
+
+        <div class="apply-form-section">
+            <h2>Apply Now</h2>
+            <form id="direct-application-form">
+                <div class="th-form-grid-row">
+                    <div class="th-form-field">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="th-form-field">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="example@mail.com" required>
+                    </div>
+                </div>
+                <button type="submit" class="th-action-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // URL se job ka naam nikalne ke liye
+        const params = new URLSearchParams(window.location.search);
+        const job = params.get('job');
+
+        if (job === 'web-dev') {
+            document.getElementById('job-title').innerText = "Web Development Mentor";
+        } else if (job === 'ui-ux') {
+            document.getElementById('job-title').innerText = "UI/UX Design Mentor";
+        }
+    </script>
+</body>
+
+</html>

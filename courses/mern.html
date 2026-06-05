@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN & MEAN Stack Course</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/mern.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dmc-video-container dmc-u-video-wrapper">
+        <video autoplay muted loop playsinline id="dmc-bg-video">
+            <source src="../public/videos/m2.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <h1 class="dmc-hero-title dmc-hidden dmc-u-main-title">
+        MERN & MEAN
+    </h1>
+
+    <div class="dmc-content-container dmc-u-hero-content">
+
+        <p class="dmc-hero-subtitle dmc-hidden dmc-u-subtitle">
+            Full Stack JavaScript with React, Angular & Node.js
+        </p>
+
+        <a href="#dmc-course-outline" class="dmc-hero-btn dmc-cta-btn dmc-hidden dmc-u-cta-button">Apply now</a>
+    </div>
+
+    <section id="dmc-course-outline" class="dmc-course-section dmc-u-outline-section">
+        <div class="dmc-section-header dmc-hidden dmc-u-outline-header">
+            <h2 class="dmc-section-title dmc-u-outline-title">Course Outline</h2>
+            <p class="dmc-section-subtitle dmc-u-outline-desc">Master the complete JavaScript Stack.
+            </p>
+        </div>
+
+        <div class="dmc-modules-grid dmc-u-outline-grid">
+            <div class="dmc-module-card dmc-hidden dmc-u-card-01">
+                <span class="dmc-card-number">01</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">Advanced JS</h3>
+                    <p class="dmc-module-desc">ES6+, Asynchronous JS, Promises, and Functional Programming.</p>
+                </div>
+            </div>
+            <div class="dmc-module-card dmc-hidden dmc-u-card-02">
+                <span class="dmc-card-number">02</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">Node.js & Express</h3>
+                    <p class="dmc-module-desc">Build Scalable REST APIs, Middleware, and Microservices.</p>
+                </div>
+            </div>
+            <div class="dmc-module-card dmc-hidden dmc-u-card-03">
+                <span class="dmc-card-number">03</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">MongoDB</h3>
+                    <p class="dmc-module-desc">NoSQL Database mastery with Mongoose, Aggregation, and Indexing.</p>
+                </div>
+            </div>
+            <div class="dmc-module-card dmc-hidden dmc-u-card-04">
+                <span class="dmc-card-number">04</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">React (MERN)</h3>
+                    <p class="dmc-module-desc">Component-based UI, Hooks, Redux Toolkit, and Next.js basics.</p>
+                </div>
+            </div>
+            <div class="dmc-module-card dmc-hidden dmc-u-card-05">
+                <span class="dmc-card-number">05</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">Angular (MEAN)</h3>
+                    <p class="dmc-module-desc">TypeScript, Two-way Binding, Dependency Injection, and RxJS.</p>
+                </div>
+            </div>
+            <div class="dmc-module-card dmc-hidden dmc-u-card-06">
+                <span class="dmc-card-number">06</span>
+                <div class="dmc-card-content">
+                    <h3 class="dmc-module-title">Deployment</h3>
+                    <p class="dmc-module-desc">Deploy to AWS, Heroku, or Vercel with CI/CD pipelines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dmc-tools-section dmc-u-tools-section">
+        <div class="dmc-section-header dmc-hidden dmc-u-tools-header">
+            <h2 class="dmc-section-title dmc-u-tools-title">Tech Stack You Will Learn</h2>
+            <p class="dmc-section-subtitle dmc-u-tools-desc">The most popular stacks in the industry</p>
+        </div>
+
+        <div class="dmc-slider-container dmc-u-slider-container">
+            <div class="dmc-tools-track dmc-u-slider-track">
+
+                <div class="dmc-tool-item dmc-u-tool-mongo">
+                    <img src="../public/images/mongo.png" alt="MongoDB">
+                    <span>MongoDB</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-express">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Expressjs.png" alt="Express">
+                    <span>Express</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-react">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React">
+                    <span>React</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-node">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" alt="Node JS">
+                    <span>Node.js</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-angular">
+                    <img src="../public/images/angular.png" alt="Angular">
+                    <span>Angular</span>
+                </div>
+
+                <div class="dmc-tool-item dmc-u-tool-mongo">
+                    <img src="../public/images/mongo.png" alt="MongoDB">
+                    <span>MongoDB</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-express">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Expressjs.png" alt="Express">
+                    <span>Express</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-react">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React">
+                    <span>React</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-node">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" alt="Node JS">
+                    <span>Node.js</span>
+                </div>
+                <div class="dmc-tool-item dmc-u-tool-angular">
+                    <img src="../public/images/angular.png" alt="Angular">
+                    <span>Angular</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">Latest Blog</a></li>
+                                <li><a href="#">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('dmc-show');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const hiddenElements = document.querySelectorAll('.dmc-hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career</title>
+    <link rel="stylesheet" href="../css/career.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/career.css">
+</head>
+
+<body>
+
+    <header class="th-hero-section">
+        <nav class="th-navbar">
+        <div class="th-container th-nav-wrapper">
+
+            <a href="../index.html" class="th-brand">
+                <img src="../public/logo/White TECH-HUB Logo.png" alt="Logo" class="th-logo">
+            </a>
+
+            <button class="th-mobile-btn" id="th-mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="th-menu-container" id="th-nav-links">
+                <ul class="th-menu-list">
+                    <li><a href="../index.html" class="th-link ">Home</a></li>
+
+                    <li class="th-dropdown-wrapper">
+                        <a href="#" class="th-link">
+                            Courses <i class="fa-solid fa-chevron-down th-icon"></i>
+                        </a>
+                        <ul class="th-dropdown-list">
+                            <li><a href="../pages/Freecourses.html">Free Courses</a></li>
+                            <li><a href="../pages/paidcourses.html">Paid Courses</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="../pages/services/service.html" class="th-link">Services</a></li>
+                    <li><a href="../pages/Offer.html" class="th-link">Offers</a></li>
+                    <li><a href="../pages/blog.html" class="th-link">Blogs</a></li>
+                </ul>
+
+                <div class="th-menu-right">
+                    <a href="../pages/career.html" class="th-link th-active">Career</a>
+                    <a href="../pages/e-library.html" class="th-link" style="margin-left: 20px;">E-Library</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+        <video autoplay muted loop playsinline class="th-hero-bg-video">
+            <source src="../public/videos/career.mp4" type="video/mp4">
+        </video>
+        <div class="th-hero-color-overlay"></div>
+        <div class="th-hero-inner-content">
+            <h1 class="th-animate-hero">Join <span>Tech Hub</span></h1>
+            <p class="th-animate-hero th-delay-1">Empowering the next generation of digital pioneers. Start your
+                professional journey with our expert team.</p>
+        </div>
+    </header>
+
+    <section style="background-color: var(--bg-alt);" class="th-sp-80">
+        <div class="th-main-container">
+            <div class="th-section-header th-reveal">
+                <h2>Career Opportunities</h2>
+                <p>Delivering Technology. Developing Talent.</p>
+            </div>
+
+            <!-- Jobs will be loaded from database dynamically -->
+            <div class="th-jobs-layout-grid" id="th-jobs-container">
+
+                <!-- Loading Skeleton -->
+                <div class="th-job-listing-card" id="jobs-loading" style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem; margin-bottom:10px; display:block;"></i>
+                    Loading Jobs...
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="th-sp-80 th-main-container">
+        <div class="th-section-header th-reveal">
+            <h2>Our Hiring Process</h2>
+            <p>Simple steps to become part of our elite team</p>
+        </div>
+
+        <div class="th-process-row th-reveal">
+            <div class="th-process-text">
+                <span class="th-step-ghost-number">01</span>
+                <h3>Submit Application</h3>
+                <p>Send us your updated resume and portfolio. We review your skills and experience to find the perfect
+                    match.</p>
+            </div>
+            <div class="th-process-visual">
+                <i class="fas fa-file-upload" style="color: var(--primary);"></i>
+            </div>
+        </div>
+
+        <div class="th-process-row th-reveal">
+            <div class="th-process-text">
+                <span class="th-step-ghost-number">02</span>
+                <h3>Initial Screening</h3>
+                <p>Shortlisted candidates will have a brief introductory call to align your goals with Tech Hub's
+                    values.</p>
+            </div>
+            <div class="th-process-visual">
+                <i class="fas fa-phone-volume" style="color: var(--secondary);"></i>
+            </div>
+        </div>
+
+        <div class="th-process-row th-reveal">
+            <div class="th-process-text">
+                <span class="th-step-ghost-number">03</span>
+                <h3>Technical Assessment</h3>
+                <p>We evaluate your practical expertise through a live demo or a specialized task relevant to your
+                    domain.</p>
+            </div>
+            <div class="th-process-visual">
+                <i class="fas fa-laptop-code" style="color: var(--primary);"></i>
+            </div>
+        </div>
+
+        <div class="th-process-row th-reveal">
+            <div class="th-process-text">
+                <span class="th-step-ghost-number">04</span>
+                <h3>Final Interview</h3>
+                <p>A detailed discussion with our department leads to talk about your role, projects, and the impact
+                    you'll make at Tech Hub.</p>
+            </div>
+            <div class="th-process-visual">
+                <i class="fas fa-handshake" style="color: var(--accent);"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- APPLICATION MODAL                                             -->
+    <!-- ============================================================ -->
+    <div id="th-application-modal" class="th-modal-overlay">
+        <div class="th-modal-box">
+            <span class="th-modal-close-trigger">&times;</span>
+            
+            <!-- Job Details View -->
+            <div id="th-details-wrapper" class="th-details-content">
+                <div class="th-detail-header">
+                    <h2 id="th-detail-job-title"></h2>
+                    <div class="th-detail-meta">
+                        <div class="th-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="th-detail-location"></span>
+                        </div>
+                        <div class="th-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="th-detail-type"></span>
+                        </div>
+                        <div class="th-meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span id="th-detail-salary"></span>
+                        </div>
+                        <!-- ✅ ADDED: Deadline in modal details -->
+                        <div class="th-meta-item" id="th-detail-deadline-wrapper" style="display:none;">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span id="th-detail-deadline"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="th-detail-section">
+                    <h4>About the Role</h4>
+                    <p id="th-detail-description"></p>
+                </div>
+
+                <div class="th-detail-section">
+                    <h4>Key Responsibilities</h4>
+                    <ul id="th-detail-responsibilities"></ul>
+                </div>
+
+                <div class="th-detail-section">
+                    <h4>Requirements</h4>
+                    <ul id="th-detail-requirements"></ul>
+                </div>
+
+                <button class="th-apply-from-details" id="th-apply-from-details-btn">Apply for this Position</button>
+                <button class="th-back-btn" id="th-back-to-jobs">← Back to Jobs</button>
+            </div>
+
+            <!-- Application Form -->
+            <div id="th-form-wrapper">
+                <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 5px;">Application Form</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 25px;">Applying for: <span id="th-job-title-target"
+                        style="color: var(--secondary); font-weight: 600;"></span></p>
+
+                <!-- ✅ enctype added for file upload, name attributes added for PHP -->
+                <form id="th-main-application-form" enctype="multipart/form-data">
+
+                    <!-- Hidden fields for PHP backend -->
+                    <input type="hidden" name="job_id"    id="th-hidden-job-id"    value="">
+                    <input type="hidden" name="job_title" id="th-hidden-job-title" value="">
+
+                    <div class="th-form-grid-row">
+                        <div class="th-form-field">
+                            <label>Full Name <span style="color:red;">*</span></label>
+                            <input type="text" id="th-input-name" name="full_name" placeholder="Ahmad Ali" required>
+                        </div>
+                        <div class="th-form-field">
+                            <label>Email Address <span style="color:red;">*</span></label>
+                            <input type="email" name="email" placeholder="example@mail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="th-form-grid-row">
+                        <div class="th-form-field">
+                            <label>Phone Number <span style="color:red;">*</span></label>
+                            <input type="tel" name="phone" placeholder="03XX-XXXXXXX" required>
+                        </div>
+                        <div class="th-form-field">
+                            <label>Years of Experience <span style="color:red;">*</span></label>
+                            <input type="text" name="experience" placeholder="e.g. 2 Years" required>
+                        </div>
+                    </div>
+
+                    <div class="th-form-grid-row">
+                        <div class="th-form-field">
+                            <label>Skills <span style="color:red;">*</span></label>
+                            <input type="text" name="skills" placeholder="React, Figma, Python, etc." required>
+                        </div>
+                        <div class="th-form-field">
+                            <label>LinkedIn Profile <span style="color:red;">*</span></label>
+                            <input type="url" name="linkedin_url" placeholder="https://linkedin.com/in/yourprofile" required>
+                        </div>
+                    </div>
+
+                    <div class="th-form-grid-row">
+                        <div class="th-form-field">
+                            <label>Portfolio Link <span style="color:red;">*</span></label>
+                            <input type="url" name="portfolio_url" placeholder="Behance, GitHub or Drive Link" required>
+                        </div>
+                        <div class="th-form-field">
+                            <!-- Empty column for alignment -->
+                        </div>
+                    </div>
+
+                    <div class="th-form-field th-form-full-width" style="margin-bottom: 25px;">
+                        <label>Upload Resume/CV (PDF/Doc — Max 5MB) <span style="color:red;">*</span></label>
+                        <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+                    </div>
+
+                    <!-- Error message box (hidden by default) -->
+                    <div id="th-form-error" style="display:none; background:#ff4d4d18; border:1px solid #ff4d4d55; border-radius:10px; padding:12px 16px; color:#ff8080; font-size:0.85rem; margin-bottom:15px;">
+                        <i class="fas fa-exclamation-circle"></i> <span id="th-form-error-msg"></span>
+                    </div>
+
+                    <button type="submit" class="th-action-btn th-submit-form-btn" id="th-submit-btn">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Feedback -->
+            <div id="th-success-feedback">
+                <div class="th-success-icon-container"><i class="fas fa-check"></i></div>
+                <h2 class="th-success-headline">Application Received!</h2>
+                <div class="th-submission-summary">
+                    <div class="th-summary-row"><span class="th-summary-label">Applicant Name:</span><span
+                            class="th-summary-value" id="th-display-user-name"></span></div>
+                    <div class="th-summary-row"><span class="th-summary-label">Position:</span><span
+                            class="th-summary-value" id="th-display-job-role"></span></div>
+                    <div class="th-summary-row"><span class="th-summary-label">Status:</span><span
+                            class="th-summary-value" style="color: var(--success);">Under Review</span></div>
+                </div>
+                <button id="th-close-success-btn" class="th-action-btn"
+                    style="background: var(--accent); max-width: 200px;">Back to Careers</button>
+            </div>
+        </div>
+    </div>
+
+    <section style="background: white;" class="th-sp-80">
+        <div class="th-main-container">
+            <div class="th-section-header th-reveal">
+                <h2>Why Work With Us?</h2>
+                <p>Beyond the paycheck, we offer a lifestyle.</p>
+            </div>
+            <div class="th-jobs-layout-grid">
+                <div class="th-perk-card th-reveal">
+                    <div class="th-perk-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Growth Path</h4>
+                    <p style="font-weight: 300;">Clear roadmap for promotions and skill development.</p>
+                </div>
+                <div class="th-perk-card th-reveal">
+                    <div class="th-perk-icon"><i class="fas fa-laptop-house"></i></div>
+                    <h4>Hybrid Work</h4>
+                    <p style="font-weight: 300;">Balance your life with flexible office and home options.</p>
+                </div>
+                <div class="th-perk-card th-reveal">
+                    <div class="th-perk-icon"><i class="fas fa-users"></i></div>
+                    <h4>Community</h4>
+                    <p style="font-weight: 300;">Work with the most talented tech minds in Faisalabad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="th-main-container">
+        <div class="th-banner-cta th-reveal">
+            <h2>Ready to build the future?</h2>
+            <p style="font-weight: 300; opacity: 0.8;">If you don't see a role that fits, send us your resume anyway!</p>
+            <button id="th-open-general-app-btn" class="th-primary-cta-btn">Send Open Application</button>
+        </div>
+    </footer>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <a href="../index.html">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                        </a>
+                    </div>
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="../pages/About.html">About Us</a></li>
+                                <li><a href="../pages/contact.html">Contact Us</a></li>
+                                <li><a href="../pages/blog.html">Latest Blog</a></li>
+                                <li><a href="../pages/campases.html">Our Compasses</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ============================================================
+        // ⚙️  CONFIG
+        // ============================================================
+        const API_BASE = '../admin';
+
+        // ============================================================
+        //  SCROLL REVEAL
+        // ============================================================
+        const observerOptions = { threshold: 0.2 };
+        const revealObserver  = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+
+        function observeReveal() {
+            document.querySelectorAll('.th-reveal').forEach(el => revealObserver.observe(el));
+        }
+        observeReveal();
+
+        // ============================================================
+        //  MODAL ELEMENTS
+        // ============================================================
+        const thModal            = document.getElementById("th-application-modal");
+        const thCloseIcon        = document.querySelector(".th-modal-close-trigger");
+        const thOpenGeneralBtn   = document.getElementById("th-open-general-app-btn");
+        const thJobTitleTarget   = document.getElementById("th-job-title-target");
+        const thAppForm          = document.getElementById("th-main-application-form");
+        const thFormWrapper      = document.getElementById("th-form-wrapper");
+        const thDetailsWrapper   = document.getElementById("th-details-wrapper");
+        const thSuccessPanel     = document.getElementById("th-success-feedback");
+        const thReturnBtn        = document.getElementById("th-close-success-btn");
+        const thBackToJobsBtn    = document.getElementById("th-back-to-jobs");
+        const thApplyFromDetailsBtn = document.getElementById("th-apply-from-details-btn");
+        const thDispName         = document.getElementById("th-display-user-name");
+        const thDispJob          = document.getElementById("th-display-job-role");
+        const thNameInput        = document.getElementById("th-input-name");
+        const thHiddenJobId      = document.getElementById("th-hidden-job-id");
+        const thHiddenJobTitle   = document.getElementById("th-hidden-job-title");
+        const thSubmitBtn        = document.getElementById("th-submit-btn");
+        const thFormError        = document.getElementById("th-form-error");
+        const thFormErrorMsg     = document.getElementById("th-form-error-msg");
+
+        let currentJobTitle = "";
+
+        // ============================================================
+        //  ✅ HELPER: Format deadline date nicely
+        // ============================================================
+        function formatDeadline(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // ============================================================
+        //  SHOW / HIDE HELPERS
+        // ============================================================
+        function thShowApplicationForm(title, jobId = "") {
+            currentJobTitle              = title;
+            thJobTitleTarget.innerText   = title;
+            thHiddenJobTitle.value       = title;
+            thHiddenJobId.value          = jobId;
+            thFormWrapper.style.display  = "block";
+            thDetailsWrapper.classList.remove("active");
+            thSuccessPanel.style.display = "none";
+            thFormError.style.display    = "none";
+            thModal.style.display        = "flex";
+        }
+
+        function thShowJobDetails(jobCard) {
+            const d = jobCard.querySelector('.job-details-data');
+
+            document.getElementById('th-detail-job-title').textContent      = d.querySelector('.job-title').textContent;
+            document.getElementById('th-detail-location').textContent        = d.querySelector('.job-location').textContent;
+            document.getElementById('th-detail-type').textContent            = d.querySelector('.job-type').textContent;
+            document.getElementById('th-detail-salary').textContent          = d.querySelector('.job-salary').textContent;
+            document.getElementById('th-detail-description').textContent     = d.querySelector('.job-description').textContent;
+            document.getElementById('th-detail-responsibilities').innerHTML  = d.querySelector('.job-responsibilities').innerHTML;
+            document.getElementById('th-detail-requirements').innerHTML      = d.querySelector('.job-requirements').innerHTML;
+
+            // ✅ FIXED: Show deadline in modal details view
+            const deadlineEl  = d.querySelector('.job-deadline');
+            const deadlineRaw = deadlineEl ? deadlineEl.textContent.trim() : '';
+            const deadlineFormatted = formatDeadline(deadlineRaw);
+            const deadlineWrapper = document.getElementById('th-detail-deadline-wrapper');
+            if (deadlineFormatted) {
+                document.getElementById('th-detail-deadline').textContent = 'Deadline: ' + deadlineFormatted;
+                deadlineWrapper.style.display = 'flex';
+            } else {
+                deadlineWrapper.style.display = 'none';
+            }
+
+            currentJobTitle = d.querySelector('.job-title').textContent;
+
+            thHiddenJobId.value    = d.querySelector('.job-id') ? d.querySelector('.job-id').textContent : "";
+            thHiddenJobTitle.value = currentJobTitle;
+
+            thFormWrapper.style.display  = "none";
+            thDetailsWrapper.classList.add("active");
+            thSuccessPanel.style.display = "none";
+            thModal.style.display        = "flex";
+        }
+
+        const thHandleModalClose = () => {
+            thModal.style.display = "none";
+            setTimeout(() => {
+                thFormWrapper.style.display  = "block";
+                thDetailsWrapper.classList.remove("active");
+                thSuccessPanel.style.display = "none";
+                thFormError.style.display    = "none";
+                thAppForm.reset();
+            }, 300);
+        };
+
+        // ============================================================
+        //  STATIC BUTTON EVENT BINDINGS
+        // ============================================================
+        function attachJobCardEvents() {
+            document.querySelectorAll('.th-apply-trigger').forEach(btn => {
+                btn.onclick = function () {
+                    const card  = this.closest('.th-job-listing-card');
+                    const title = card.querySelector('h3').innerText;
+                    const jobId = card.querySelector('.job-id') ? card.querySelector('.job-id').textContent : (card.dataset.jobId || "");
+                    thShowApplicationForm(title, jobId);
+                };
+            });
+
+            document.querySelectorAll('.th-view-details-trigger').forEach(btn => {
+                btn.onclick = function () {
+                    thShowJobDetails(this.closest('.th-job-listing-card'));
+                };
+            });
+        }
+        attachJobCardEvents();
+
+        thApplyFromDetailsBtn.onclick = () => thShowApplicationForm(currentJobTitle, thHiddenJobId.value);
+        thBackToJobsBtn.onclick       = thHandleModalClose;
+        thCloseIcon.onclick           = thHandleModalClose;
+        thReturnBtn.onclick           = thHandleModalClose;
+        thOpenGeneralBtn.onclick      = () => thShowApplicationForm("Open Application (General)", "");
+        window.onclick = (e) => { if (e.target === thModal) thHandleModalClose(); };
+
+        // ============================================================
+        //  LOAD JOBS FROM DATABASE
+        // ============================================================
+        async function loadJobs() {
+            try {
+                const res  = await fetch(`${API_BASE}/get_jobs.php`);
+                const data = await res.json();
+
+                const container = document.getElementById('th-jobs-container');
+                container.innerHTML = '';
+
+                if (!data.success || !data.jobs.length) {
+                    container.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:40px;grid-column:1/-1">No job openings at the moment. Check back soon!</p>';
+                    return;
+                }
+
+                data.jobs.forEach(job => {
+
+                    // ✅ FIXED: Use salary_range (text field from DB) instead of salary_min/salary_max
+                    const salaryText = (job.salary_range && job.salary_range.trim() !== '')
+                        ? job.salary_range
+                        : 'Competitive';
+
+                    const formatList = (text) =>
+                        text ? text.split('\n').filter(Boolean).map(l => `<li>${l.trim()}</li>`).join('') : '';
+
+                    const tag = job.seats_left || (job.is_urgent ? 'Urgent' : 'Open');
+
+                    const shortDesc = job.description && job.description.length > 120
+                        ? job.description.substring(0, 120) + '...'
+                        : (job.description || '');
+
+                    const deadlineFormatted = formatDeadline(job.deadline);
+
+                    const card = document.createElement('div');
+                    card.className     = 'th-job-listing-card th-reveal';
+                    card.dataset.jobId = job.id;
+
+                    card.innerHTML = `
+                        <div class="th-card-content">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                                <span class="th-category-badge">${job.category || ''}</span>
+                                <span class="th-availability-tag" style="color:var(--warning);background:#fef3c7;">${tag}</span>
+                            </div>
+                            <h3 style="margin-bottom:12px;">${job.title}</h3>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px;">
+                                <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);">
+                                    <i class="fas fa-map-marker-alt" style="color:var(--primary);width:14px;"></i>
+                                    <span>${job.location || '-'}</span>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);">
+                                    <i class="fas fa-clock" style="color:var(--primary);width:14px;"></i>
+                                    <span>${job.job_type || ''}</span>
+                                </div>
+                                ${salaryText !== 'Competitive' ? `
+                                <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);">
+                                    <i class="fas fa-money-bill-wave" style="color:var(--primary);width:14px;"></i>
+                                    <span>${salaryText}</span>
+                                </div>` : ''}
+                                ${deadlineFormatted ? `
+                                <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);">
+                                    <i class="fas fa-calendar-alt" style="color:var(--primary);width:14px;"></i>
+                                    <span>Deadline: ${deadlineFormatted}</span>
+                                </div>` : ''}
+                            </div>
+                            <p style="color:var(--text-muted);font-size:0.9rem;font-weight:300;line-height:1.6;">${shortDesc}</p>
+                        </div>
+
+                        <div class="th-button-group">
+                            <button class="th-action-btn th-apply-btn th-apply-trigger">Apply Now</button>
+                            <button class="th-action-btn th-view-btn th-view-details-trigger">View Details</button>
+                        </div>
+
+                        <!-- Hidden data for modal -->
+                        <div class="job-details-data" style="display:none;">
+                            <div class="job-id">${job.id}</div>
+                            <div class="job-title">${job.title}</div>
+                            <div class="job-location">${job.location || ''}</div>
+                            <div class="job-type">${job.job_type || ''}</div>
+                            <div class="job-salary">${salaryText}</div>
+                            <div class="job-deadline">${job.deadline || ''}</div>
+                            <div class="job-description">${job.description || ''}</div>
+                            <div class="job-responsibilities">${formatList(job.responsibilities)}</div>
+                            <div class="job-requirements">${formatList(job.requirements)}</div>
+                        </div>
+                    `;
+
+                    container.appendChild(card);
+                });
+
+                attachJobCardEvents();
+                observeReveal();
+
+            } catch (err) {
+                console.warn('Backend not connected:', err);
+                const loader = document.getElementById('jobs-loading');
+                if (loader) loader.innerHTML = '<i class="fas fa-exclamation-circle" style="color:#f59e0b"></i> Could not load jobs. Please refresh.';
+            }
+        }
+
+        loadJobs();
+
+        // ============================================================
+        //  FORM SUBMISSION → PHP BACKEND
+        // ============================================================
+        thAppForm.onsubmit = async function (e) {
+            e.preventDefault();
+
+            thFormError.style.display = "none";
+
+            const origText       = thSubmitBtn.innerHTML;
+            thSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            thSubmitBtn.disabled  = true;
+
+            try {
+                const formData = new FormData(this);
+
+                if (!formData.get('job_title') || formData.get('job_title') === '') {
+                    formData.set('job_title', currentJobTitle);
+                }
+
+                const res  = await fetch(`${API_BASE}/submit_job_application.php`, {
+                    method: 'POST',
+                    body:   formData
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    thDispName.innerText         = data.applicant;
+                    thDispJob.innerText          = data.position;
+                    thFormWrapper.style.display  = "none";
+                    thDetailsWrapper.classList.remove("active");
+                    thSuccessPanel.style.display = "flex";
+                    this.reset();
+                } else {
+                    thFormErrorMsg.textContent    = data.message || 'Something went wrong. Please try again.';
+                    thFormError.style.display     = "flex";
+                    thFormError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+            } catch (err) {
+                thFormErrorMsg.textContent = 'Network error. Please check your connection and try again.';
+                thFormError.style.display  = "flex";
+            } finally {
+                thSubmitBtn.innerHTML = origText;
+                thSubmitBtn.disabled  = false;
+            }
+        };
+
+        // ============================================================
+        //  SCROLL TO TOP
+        // ============================================================
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

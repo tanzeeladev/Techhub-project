@@ -1,0 +1,373 @@
+/* --- CSS Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- Video Section --- */
+.dmc-video-container {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#dmc-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+/* --- Content Section --- */
+.dmc-content-container {
+    position: relative;
+    background-color: #ffffff;
+    height: 30vh;
+    padding-left: 8%;
+    padding-top: 15px;
+}
+
+/* --- Main Title --- */
+.dmc-hero-title {
+    position: absolute;
+    top: 56vh;
+    left: 8%;
+    transform: translateY(-40%);
+    z-index: 10;
+    font-size: 5rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(10px);
+    transition: all 1s ease-out;
+}
+
+.dmc-hero-title.dmc-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-50%) !important;
+}
+
+/* --- Subtitle --- */
+.dmc-hero-subtitle {
+    color: gray;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+}
+
+.dmc-hero-subtitle.dmc-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* --- Button Styling --- */
+.dmc-cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 45px;
+    background-color: #1a1a1a;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.dmc-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    /* Laravel Red/Orange Theme */
+}
+
+.dmc-hero-btn {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+}
+
+.dmc-hero-btn.dmc-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+
+/* --- COURSE OUTLINE SECTION CSS --- */
+.dmc-course-section {
+    padding: 50px 8% 100px 8%;
+    background-color: #ffffff;
+}
+
+.dmc-section-header {
+    margin-bottom: 60px;
+    margin-top: 20px;
+}
+
+.dmc-section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c99c8;
+    /* Laravel Red */
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.dmc-section-subtitle {
+    font-size: 1rem;
+    color: gray;
+    text-align: center;
+}
+
+.dmc-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.dmc-module-card {
+    background-color: #f9f9f9;
+    padding: 40px 30px;
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.4s ease;
+    cursor: default;
+    overflow: hidden;
+    border: 1px solid transparent;
+}
+
+.dmc-card-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 4rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    line-height: 1;
+    transition: 0.4s;
+    z-index: 1;
+}
+
+.dmc-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.dmc-module-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #000;
+    transition: 0.4s;
+}
+
+.dmc-module-desc {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    transition: 0.4s;
+}
+
+.dmc-module-card:hover {
+    background-color: #f05340;
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dmc-module-card:hover .dmc-module-title {
+    color: #fff;
+}
+
+.dmc-module-card:hover .dmc-module-desc {
+    color: #fff;
+}
+
+.dmc-module-card:hover .dmc-card-number {
+    color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* =========================================
+           SLIDER / TOOLS SECTION CSS (REDUCED WIDTH)
+           ========================================= */
+.dmc-tools-section {
+    padding: 80px 0;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.dmc-tools-section .dmc-section-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 5%;
+}
+
+/* Slider Container - WIDTH REDUCED HERE */
+.dmc-slider-container {
+    width: 100%;
+    max-width: 900px;
+    /* Reduced width to 900px */
+    margin: 0 auto;
+    /* Centered */
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+
+    /* Fade Effect on sides */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* The Moving Track */
+.dmc-tools-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: dmc-scroll 20s linear infinite;
+}
+
+.dmc-tools-track:hover {
+    animation-play-state: paused;
+}
+
+.dmc-tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    flex-shrink: 0;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.dmc-tool-item img {
+    height: 50px;
+    margin-bottom: 15px;
+    width: auto;
+}
+
+.dmc-tool-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.dmc-tool-item:hover {
+    transform: scale(1.1);
+}
+
+/* Keyframes for sliding */
+@keyframes dmc-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .dmc-hero-title {
+        font-size: 2.5rem;
+        top: 50vh;
+        left: 5%;
+    }
+
+    .dmc-video-container {
+        height: 50vh;
+    }
+
+    .dmc-content-container {
+        padding-top: 80px;
+        padding-left: 5%;
+        height: auto;
+        padding-bottom: 50px;
+    }
+
+    .dmc-course-section {
+        padding: 40px 5%;
+    }
+
+    .dmc-tools-section {
+        padding: 60px 0;
+    }
+
+    .dmc-slider-container {
+        max-width: 100%;
+    }
+
+    /* Full width on mobile */
+}
+
+/* =========================================
+           ANIMATION UTILS
+           ========================================= */
+.dmc-hidden {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.dmc-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* --- HERO SEQUENCE TIMING --- */
+.dmc-hero-title.dmc-show {
+    transition-delay: 0ms;
+}
+
+.dmc-hero-subtitle.dmc-show {
+    transition-delay: 300ms;
+}
+
+.dmc-hero-btn.dmc-show {
+    transition-delay: 600ms;
+}
+
+/* --- CARD ANIMATION DELAYS --- */
+.dmc-module-card:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.dmc-module-card:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.dmc-module-card:nth-child(4) {
+    transition-delay: 100ms;
+}
+
+.dmc-module-card:nth-child(5) {
+    transition-delay: 200ms;
+}
+
+.dmc-module-card:nth-child(6) {
+    transition-delay: 300ms;
+}

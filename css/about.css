@@ -1,0 +1,628 @@
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');      
+       :root {
+            --primary-red: #e11d48;
+            --dark-bg: #000000;
+            --light-bg: #fdfdfd;
+            --text-main: #1e293b;
+            --soft-blue: #38bdf8;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+          :root {
+    --primary-orange: #ad0a0a;
+    --white: #ffffff;
+    --dark-bg: #0a0a0a;
+    --nav-height: 100px;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+.th-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+.th-h-100 {
+    height: 100%;
+}
+
+/* --- NAVBAR STYLING --- */
+.th-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.th-navbar.th-scrolled {
+    background-color: rgba(50, 50, 50, 0.98);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.th-nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-height);
+}
+
+/* LOGO */
+.th-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 100%;
+}
+
+.th-logo {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    transition: 0.3s ease;
+    display: block;
+    margin-top: 20px;
+}
+
+/* MENU WRAPPER */
+.th-menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+    height: 100%;
+}
+
+/* CENTER LINKS LIST */
+.th-menu-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    gap: 30px;
+    height: 100%;
+}
+
+.th-menu-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* LINKS STYLING */
+.th-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: auto;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.th-link:hover,
+.th-link.th-active {
+    color: var(--primary-orange);
+}
+
+/* Red Underline Animation */
+.th-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.th-link:hover::after,
+.th-link.th-active::after {
+    width: 100%;
+}
+
+/* Icon Spacing */
+.th-icon {
+    margin-left: 5px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+/* --- DROPDOWN --- */
+.th-dropdown-wrapper {
+    position: relative;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.th-dropdown-list {
+    position: absolute;
+    top: 80%;
+    left: 0;
+    background-color: rgba(10, 10, 10, 0.95);
+    min-width: 180px;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1100;
+}
+
+.th-dropdown-list li a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--white);
+    text-decoration: none;
+    transition: 0.2s;
+    height: auto;
+    text-transform: none;
+}
+
+.th-dropdown-list li a:hover {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.th-dropdown-wrapper:hover .th-dropdown-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.th-dropdown-wrapper:hover .th-icon {
+    transform: rotate(180deg);
+}
+
+/* --- HAMBURGER BUTTON --- */
+.th-mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+        .thic-main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* --- HERO SECTION --- */
+        .thic-hero-banner {
+            position: relative;
+            height: 80vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('../public/images/about.png') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .thic-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(75deg, rgba(46, 46, 46, 0.9) 30%, rgba(57, 56, 56, 0.4) 100%);
+            z-index: 1;
+        }
+
+        .thic-hero-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary-red), transparent);
+            z-index: 3;
+        }
+
+        .thic-hero-text {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 50px;
+        }
+
+        .thic-hero-text h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .thic-hero-text h1 span {
+            color: var(--primary-red);
+            position: relative;
+        }
+
+        .thic-hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(225, 29, 72, 0.3);
+            z-index: -1;
+        }
+
+        .thic-hero-text p {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            max-width: 600px;
+            border-left: 4px solid var(--primary-red);
+            padding-left: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* --- INTRO & SERVICES --- */
+        .thic-intro-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: -60px auto 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .thic-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+            padding: 30px;
+        }
+
+        .thic-about-card {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 45px;
+            border: 1px solid #edf2f7;
+            transition: 0.4s;
+        }
+
+        .thic-software-card {
+            background: linear-gradient(135deg, #1e293b 0%, #ad0a0a 100%);
+            color: white;
+            border: none;
+        }
+
+        .thic-software-card h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .thic-institute-card {
+            border-top: 6px solid var(--primary-red);
+        }
+
+        .thic-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .thic-stat-item h4 {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+        }
+
+        /* --- CORE VALUES --- */
+        .thic-values-section {
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .thic-values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .thic-value-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .thic-value-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .thic-value-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        /* --- ACHIEVEMENTS --- */
+        .thic-achievements-section {
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 8%;
+        }
+
+        .thic-achieve-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .thic-achieve-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        /* --- VISION SECTION --- */
+        .thic-vision-section {
+            padding: 80px 0;
+            background: #f8fafc;
+            margin-bottom: 5%;
+        }
+
+        .thic-vision-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .thic-vision-header h2 {
+            font-size: 2.5rem;
+        }
+
+        .thic-vision-header h2 span {
+            color: var(--primary-red);
+        }
+
+        .thic-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .thic-vision-box {
+            padding: 30px;
+            border-radius: 20px;
+            background: #fff;
+            border-left: 5px solid var(--primary-red);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- PROCESS SECTION --- */
+        .thic-process-section {
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 6%;
+        }
+
+        .thic-process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        @media (min-width: 769px) {
+            .thic-process-grid {
+                position: relative;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .thic-process-step {
+                position: relative;
+                flex: 1;
+                z-index: 2;
+            }
+
+            .thic-process-step:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 45px;
+                left: 50%;
+                width: 100%;
+                height: 2px;
+                background: #cbd5e1;
+                z-index: -1;
+            }
+        }
+
+        .thic-step-num {
+            width: 90px;
+            height: 90px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .thic-progress-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotate(-90deg);
+        }
+
+        .thic-progress-ring__circle {
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 1.5s ease-out;
+            stroke: #1e293b;
+        }
+
+        .thic-process-section.active .thic-progress-ring__circle {
+            stroke-dashoffset: 0;
+        }
+
+        /* --- TECH SLIDER --- */
+        .thic-tech-section {
+            padding: 80px 0;
+            background: #f8fafc;
+            text-align: center;
+            margin-bottom: 6%;
+        }
+
+        .thic-tech-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .thic-tech-section h2 span {
+            color: var(--primary-red);
+        }
+
+        .thic-slider-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 30px 0;
+        }
+
+        .thic-slide-track {
+            display: flex;
+            width: calc(200px * 10);
+            animation: thic-scroll 20s linear infinite;
+        }
+
+        .thic-slide {
+            width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .thic-slide i {
+            font-size: 2.2rem;
+            margin-right: 12px;
+        }
+
+        .fa-react {
+            color: #61DAFB;
+        }
+
+        .fa-node-js {
+            color: #339933;
+        }
+
+        .fa-python {
+            color: #3776AB;
+        }
+
+        .fa-laravel {
+            color: #FF2D20;
+        }
+
+        .fa-wordpress {
+            color: #21759B;
+        }
+
+        @keyframes thic-scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-200px * 5));
+            }
+        }
+
+        /* --- ANNOUNCEMENT --- */
+        .thic-announcement-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .thic-announcement-box {
+            background: var(--dark-bg);
+            color: white;
+            padding: 80px 40px;
+            border-radius: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .thic-announcement-box h2 span {
+            color: var(--primary-red);
+        }
+
+        /* --- REVEAL ANIMATION --- */
+        .thic-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease;
+        }
+
+        .thic-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .thic-hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .thic-hero-banner {
+                height: 50vh;
+            }
+
+            .thic-process-step:not(:last-child)::after {
+                display: none;
+            }
+        }

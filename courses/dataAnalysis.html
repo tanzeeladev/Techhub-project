@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis with Python Course</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dataAnalysis.css">
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dap-video-container dap-u-video-wrapper">
+        <video autoplay muted loop playsinline id="dap-bg-video">
+            <source src="../public/videos/data analysis.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <h1 class="dap-hero-title dap-hidden dap-u-main-title">
+        Data Analysis using <br> Python
+    </h1>
+
+    <div class="dap-content-container dap-u-hero-content">
+
+        <p class="dap-hero-subtitle dap-hidden dap-u-subtitle">
+            Master Pandas, NumPy, Matplotlib, and Seaborn for actionable insights.
+        </p>
+
+        <a href="#dap-course-outline" class="dap-hero-btn dap-cta-btn dap-hidden dap-u-cta-button">Apply now</a>
+    </div>
+
+    <section id="dap-course-outline" class="dap-course-section dap-u-outline-section">
+        <div class="dap-section-header dap-hidden dap-u-outline-header">
+            <h2 class="dap-section-title dap-u-outline-title">Course Outline</h2>
+            <p class="dap-section-subtitle dap-u-outline-desc">From raw data processing to advanced visualization.
+            </p>
+        </div>
+
+        <div class="dap-modules-grid dap-u-outline-grid">
+            <div class="dap-module-card dap-hidden dap-u-card-01">
+                <span class="dap-card-number">01</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Python Fundamentals</h3>
+                    <p class="dap-module-desc">Master the basics: Variables, loops, functions, list comprehensions, and
+                        dictionaries.</p>
+                </div>
+            </div>
+            <div class="dap-module-card dap-hidden dap-u-card-02">
+                <span class="dap-card-number">02</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Numerical Data (NumPy)</h3>
+                    <p class="dap-module-desc">Efficient array computing, mathematical functions, and linear algebra
+                        operations.
+                    </p>
+                </div>
+            </div>
+            <div class="dap-module-card dap-hidden dap-u-card-03">
+                <span class="dap-card-number">03</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Data Manipulation (Pandas)</h3>
+                    <p class="dap-module-desc">Working with Series and DataFrames. Cleaning, filtering, and handling
+                        missing data.</p>
+                </div>
+            </div>
+            <div class="dap-module-card dap-hidden dap-u-card-04">
+                <span class="dap-card-number">04</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Advanced Pandas Techniques</h3>
+                    <p class="dap-module-desc">Grouping, merging datasets, reshaping (melt/pivot), and time series
+                        analysis.
+                    </p>
+                </div>
+            </div>
+            <div class="dap-module-card dap-hidden dap-u-card-05">
+                <span class="dap-card-number">05</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Data Visualization</h3>
+                    <p class="dap-module-desc">Creating insightful charts and plots using Matplotlib and Seaborn
+                        libraries.</p>
+                </div>
+            </div>
+            <div class="dap-module-card dap-hidden dap-u-card-06">
+                <span class="dap-card-number">06</span>
+                <div class="dap-card-content">
+                    <h3 class="dap-module-title">Real-world Projects</h3>
+                    <p class="dap-module-desc">Apply your skills to analyze real datasets (e.g., Finance, Sales, or
+                        Healthcare data).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dap-tools-section dap-u-tools-section">
+        <div class="dap-section-header dap-hidden dap-u-tools-header">
+            <h2 class="dap-section-title dap-u-tools-title">Data Science Stack</h2>
+            <p class="dap-section-subtitle dap-u-tools-desc">Industry Standard Python Libraries</p>
+        </div>
+
+        <div class="dap-slider-container dap-u-slider-container">
+            <div class="dap-tools-track dap-u-slider-track">
+
+                <div class="dap-tool-item dap-u-tool-python">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python">
+                    <span>Python</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-numpy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/NumPy_logo_2020.svg" alt="NumPy">
+                    <span>NumPy</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-pandas">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Pandas_logo.svg" alt="Pandas">
+                    <span>Pandas</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-matplotlib">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" alt="Matplotlib">
+                    <span>Matplotlib</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-seaborn">
+                    <img src="../public/images/seaborn.png" alt="Seaborn">
+                    <span>Seaborn</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-jupyter">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg" alt="Jupyter">
+                    <span>Jupyter</span>
+                </div>
+
+                <div class="dap-tool-item dap-u-tool-python">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python">
+                    <span>Python</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-numpy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/NumPy_logo_2020.svg" alt="NumPy">
+                    <span>NumPy</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-pandas">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Pandas_logo.svg" alt="Pandas">
+                    <span>Pandas</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-matplotlib">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" alt="Matplotlib">
+                    <span>Matplotlib</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-seaborn">
+                    <img src="../public/images/seaborn.png" alt="Seaborn">
+                    <span>Seaborn</span>
+                </div>
+                <div class="dap-tool-item dap-u-tool-jupyter">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg" alt="Jupyter">
+                    <span>Jupyter</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">Latest Blog</a></li>
+                                <li><a href="#">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('dap-show');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const hiddenElements = document.querySelectorAll('.dap-hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

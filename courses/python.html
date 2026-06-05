@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/python.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Python Programming</title>
+
+    <style>
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 30px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background-color: #ad0a0a;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(173, 10, 10, 0.5);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #cc1111;
+            transform: translateY(-4px);
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="apc-video-wrapper-2025">
+        <video autoplay muted loop playsinline id="apc-background-video-element">
+            <source src="../public/videos/python1.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <h1 class="apc-primary-hero-heading">
+        Advance Python Programming <br>
+        & Applications
+    </h1>
+
+    <div class="apc-main-content-area">
+        <p style="color: gray; margin-bottom: 25px; font-size: 1.1rem; font-weight: 300;">
+            Master Automation, Data Science & AI Integration.
+        </p>
+        <a href="#apc-course-outline-anchor" class="apc-call-to-action-button">Apply Now</a>
+    </div>
+
+    <section id="apc-course-outline-anchor" class="apc-curriculum-section-block">
+        <div class="apc-section-heading-wrapper apc-element-hidden-state">
+            <h2 class="apc-main-section-heading">Course Outline</h2>
+            <p class="apc-section-description-text">Comprehensive modules designed for beginners to professionals.</p>
+        </div>
+
+        <div class="apc-learning-modules-grid">
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">01</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">Advanced OOP</h3>
+                    <p class="apc-module-description-paragraph">Deep dive into Classes, Inheritance, Decorators, and
+                        modern Design
+                        Patterns.</p>
+                </div>
+            </div>
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">02</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">Data Science</h3>
+                    <p class="apc-module-description-paragraph">Analyze complex datasets using Pandas & NumPy. Create
+                        visualizations with
+                        Matplotlib.</p>
+                </div>
+            </div>
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">03</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">Web Scraping</h3>
+                    <p class="apc-module-description-paragraph">Automate data extraction from websites using
+                        BeautifulSoup and Selenium.
+                    </p>
+                </div>
+            </div>
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">04</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">Backend Dev</h3>
+                    <p class="apc-module-description-paragraph">Build robust web applications and REST APIs using Django
+                        or Flask
+                        frameworks.</p>
+                </div>
+            </div>
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">05</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">AI Integration</h3>
+                    <p class="apc-module-description-paragraph">Introduction to Machine Learning concepts and
+                        integrating OpenAI/LLMs
+                        into apps.</p>
+                </div>
+            </div>
+            <div class="apc-individual-module-card apc-element-hidden-state">
+                <span class="apc-module-number-badge">06</span>
+                <div class="apc-card-text-content">
+                    <h3 class="apc-module-heading-text">Freelancing</h3>
+                    <p class="apc-module-description-paragraph">Build your portfolio, find Python gigs on Upwork, and
+                        deploy projects to
+                        the cloud.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="apc-technology-tools-section">
+        <div class="apc-section-heading-wrapper apc-element-hidden-state">
+            <h2 class="apc-main-section-heading">Tools You Will Master</h2>
+            <p class="apc-section-description-text">Hands-on experience with industry-standard software.</p>
+        </div>
+
+        <div class="apc-tools-display-grid">
+            <div class="apc-single-tool-element apc-element-hidden-state">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python">
+                <span>Python</span>
+            </div>
+            <div class="apc-single-tool-element apc-element-hidden-state">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg"
+                    alt="VS Code">
+                <span>VS Code</span>
+            </div>
+            <div class="apc-single-tool-element apc-element-hidden-state">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg" alt="Jupyter">
+                <span>Jupyter</span>
+            </div>
+            <div class="apc-single-tool-element apc-element-hidden-state">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Pandas_logo.svg" alt="Pandas">
+                <span>Pandas</span>
+            </div>
+            <div class="apc-single-tool-element apc-element-hidden-state">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Django_logo.svg" alt="Django">
+                <span>Django</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+
+                <div class="footer-left-section">
+                    <div class="footer-branding">
+                        <img src="../public/images/new logo.png" alt="Logo" class="footer-logo-img">
+                    </div>
+
+                    <div class="certifications-box">
+                        <p class="small-label">OFFICIAL CERTIFICATIONS</p>
+                        <div class="awards-wrapper">
+                            <img src="../public/images/1.jpg" alt="ISO" class="award-item">
+                            <img src="../public/images/2.jpg" alt="CMMI" class="award-item">
+                            <img src="../public/images/3.png" alt="Award" class="award-item">
+                            <img src="../public/images/4.jpg" alt="Best" class="award-item">
+                            <img src="../public/images/5.webp" alt="Trust" class="award-item">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right-section">
+                    <div class="footer-links-wrapper">
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Useful Links</h6>
+                            <ul class="clean-links">
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">Latest Blog</a></li>
+                                <li><a href="#">Our Compasses</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-links-column">
+                            <h6 class="nav-title">Connect With Us</h6>
+                            <p class="connect-text">Follow our social channels for latest updates and news.</p>
+                            <div class="social-pills">
+                                <a href="#" class="pill fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="pill ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="pill li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="pill wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Your Company Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="../js/python.js"></script>
+
+    <script>
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

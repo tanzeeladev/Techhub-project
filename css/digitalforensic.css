@@ -1,0 +1,365 @@
+/* --- CSS Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- Video Section --- */
+.dfcs-video-container {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#dfcs-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+/* --- Content Section --- */
+.dfcs-content-container {
+    position: relative;
+    background-color: #ffffff;
+    height: 50vh;
+    padding-left: 8%;
+    padding-top: 8%;
+}
+
+/* --- Main Title --- */
+.dfcs-hero-title {
+    position: absolute;
+    top: 64vh;
+    left: 8%;
+    transform: translateY(-40%);
+    z-index: 10;
+    font-size: 5rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(10px);
+    transition: all 1s ease-out;
+}
+
+.dfcs-hero-title.dfcs-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-50%) !important;
+}
+
+/* --- Subtitle --- */
+.dfcs-hero-subtitle {
+    color: gray;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+}
+
+.dfcs-hero-subtitle.dfcs-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* --- Button Styling --- */
+.dfcs-cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 45px;
+    background-color: #1a1a1a;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.dfcs-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dfcs-hero-btn {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+}
+
+.dfcs-hero-btn.dfcs-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+
+/* --- COURSE OUTLINE SECTION CSS --- */
+.dfcs-course-section {
+    padding: 50px 8% 100px 8%;
+    background-color: #ffffff;
+}
+
+.dfcs-section-header {
+    margin-bottom: 60px;
+    margin-top: 20px;
+}
+
+.dfcs-section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #c94233;
+    /* Blue retained from original */
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.dfcs-section-subtitle {
+    font-size: 1rem;
+    color: gray;
+    text-align: center;
+}
+
+.dfcs-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.dfcs-module-card {
+    background-color: #f9f9f9;
+    padding: 40px 30px;
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.4s ease;
+    cursor: default;
+    overflow: hidden;
+    border: 1px solid transparent;
+}
+
+.dfcs-card-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 4rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    line-height: 1;
+    transition: 0.4s;
+    z-index: 1;
+}
+
+.dfcs-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.dfcs-module-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #000;
+    transition: 0.4s;
+}
+
+.dfcs-module-desc {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    transition: 0.4s;
+}
+
+.dfcs-module-card:hover {
+    /* Changed from Laravel Red to Cyber Security Blue/Teal */
+    background-color: #007bff;
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dfcs-module-card:hover .dfcs-module-title {
+    color: #fff;
+}
+
+.dfcs-module-card:hover .dfcs-module-desc {
+    color: #fff;
+}
+
+.dfcs-module-card:hover .dfcs-card-number {
+    color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* =========================================
+           SLIDER / TOOLS SECTION CSS 
+           ========================================= */
+.dfcs-tools-section {
+    padding: 80px 0;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.dfcs-tools-section .dfcs-section-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 5%;
+}
+
+.dfcs-slider-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    /* Fade Effect on sides */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.dfcs-tools-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: dfcs-scroll 20s linear infinite;
+}
+
+.dfcs-tools-track:hover {
+    animation-play-state: paused;
+}
+
+.dfcs-tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    flex-shrink: 0;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.dfcs-tool-item img {
+    height: 50px;
+    margin-bottom: 15px;
+    width: auto;
+}
+
+.dfcs-tool-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.dfcs-tool-item:hover {
+    transform: scale(1.1);
+}
+
+@keyframes dfcs-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .dfcs-hero-title {
+        font-size: 2.5rem;
+        top: 50vh;
+        left: 5%;
+    }
+
+    .dfcs-video-container {
+        height: 50vh;
+    }
+
+    .dfcs-content-container {
+        padding-top: 80px;
+        padding-left: 5%;
+        height: auto;
+        padding-bottom: 50px;
+    }
+
+    .dfcs-course-section {
+        padding: 40px 5%;
+    }
+
+    .dfcs-tools-section {
+        padding: 60px 0;
+    }
+
+    .dfcs-slider-container {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+           ANIMATION UTILS
+           ========================================= */
+.dfcs-hidden {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.dfcs-show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* --- HERO SEQUENCE TIMING --- */
+.dfcs-hero-title.dfcs-show {
+    transition-delay: 0ms;
+}
+
+.dfcs-hero-subtitle.dfcs-show {
+    transition-delay: 300ms;
+}
+
+.dfcs-hero-btn.dfcs-show {
+    transition-delay: 600ms;
+}
+
+/* --- CARD ANIMATION DELAYS --- */
+.dfcs-module-card:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.dfcs-module-card:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.dfcs-module-card:nth-child(4) {
+    transition-delay: 100ms;
+}
+
+.dfcs-module-card:nth-child(5) {
+    transition-delay: 200ms;
+}
+
+.dfcs-module-card:nth-child(6) {
+    transition-delay: 300ms;
+}

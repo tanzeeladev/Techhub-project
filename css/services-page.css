@@ -1,0 +1,261 @@
+
+        :root {
+            --bg: #ffffff;
+            --accent: #38bdf8;
+            --accent-dark: #1e293b;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: rgba(0,0,0,0.08);
+            --dark-card: #111827;
+            --white: #ffffff;
+        }
+
+        :root {
+    --primary-orange: #ad0a0a;
+    --white: #ffffff;
+    --dark-bg: #0a0a0a;
+    --nav-height: 100px;
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* --- LAYOUT UTILITIES --- */
+.th-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+.th-h-100 {
+    height: 100%;
+}
+
+/* --- NAVBAR STYLING --- */
+.th-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.th-navbar.th-scrolled {
+    background-color: rgba(50, 50, 50, 0.98);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.th-nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-height);
+}
+
+/* LOGO */
+.th-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 100%;
+}
+
+.th-logo {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    transition: 0.3s ease;
+    display: block;
+    margin-top: 20px;
+}
+
+/* MENU WRAPPER */
+.th-menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+    height: 100%;
+}
+
+/* CENTER LINKS LIST */
+.th-menu-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    gap: 30px;
+    height: 100%;
+}
+
+.th-menu-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* LINKS STYLING */
+.th-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: auto;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.th-link:hover,
+.th-link.th-active {
+    color: var(--primary-orange);
+}
+
+/* Red Underline Animation */
+.th-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.th-link:hover::after,
+.th-link.th-active::after {
+    width: 100%;
+}
+
+/* Icon Spacing */
+.th-icon {
+    margin-left: 5px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+/* --- DROPDOWN --- */
+.th-dropdown-wrapper {
+    position: relative;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.th-dropdown-list {
+    position: absolute;
+    top: 80%;
+    left: 0;
+    background-color: rgba(10, 10, 10, 0.95);
+    min-width: 180px;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1100;
+}
+
+.th-dropdown-list li a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--white);
+    text-decoration: none;
+    transition: 0.2s;
+    height: auto;
+    text-transform: none;
+}
+
+.th-dropdown-list li a:hover {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.th-dropdown-wrapper:hover .th-dropdown-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.th-dropdown-wrapper:hover .th-icon {
+    transform: rotate(180deg);
+}
+
+/* --- HAMBURGER BUTTON --- */
+.th-mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+        /* ─── HERO SECTION ─── */
+        .th-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #020a12;
+        }
+        .th-hero-video-container { position: absolute; top:0; left:0; width:100%; height:100%; z-index:0; }
+        .th-hero-video-container video { width:100%; height:100%; object-fit:cover; opacity:0.6; }
+        .th-hero-tint { position:absolute; inset:0; background:radial-gradient(circle at center, rgba(2,10,18,0.2) 0%, rgba(2,10,18,0.8) 100%); z-index:1; }
+        .th-hero-fade { position:absolute; bottom:0; left:0; right:0; height:300px; background:linear-gradient(to bottom, transparent 0%, #ffffff 100%); z-index:3; }
+        .th-hero-content { position:relative; z-index:10; text-align:center; padding:0 20px; }
+        .th-badge { display:inline-flex; align-items:center; gap:8px; padding:8px 24px; border:1px solid rgba(255,255,255,0.2); border-radius:50px; font-size:0.7rem; letter-spacing:4px; text-transform:uppercase; color:#fff; margin-bottom:36px; background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); }
+        .th-hero-title { font-size:clamp(3rem,8vw,7rem); font-weight:900; line-height:1; margin-bottom:24px; color:#ffffff; }
+        .th-highlight { background:linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+        /* ─── CARDS GRID ─── */
+        .th-services { padding:100px 6% 140px; background:#ffffff; text-align:center; }
+        .th-services-header { margin-bottom: 80px; }
+        .th-services-header span { font-size: 1rem; letter-spacing: 3px; color: var(--accent); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 10px; }
+        .th-services-header h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; text-transform: uppercase; color: var(--accent-dark); }
+
+        .th-cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1400px; margin:0 auto; }
+        
+        .th-card {
+            padding: 60px 45px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(30, 41, 59, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .th-card:hover { background: var(--dark-card); transform: translateY(-12px); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2); border-color: var(--dark-card); }
+        .th-service-number { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .th-card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; color: var(--accent-dark); transition: color 0.3s; line-height: 1.2; }
+        .th-card-desc { font-size: 0.95rem; color: #475569; line-height: 1.7; transition: color 0.3s; }
+        .th-card:hover .th-card-title, .th-card:hover .th-card-desc { color: #ffffff; }
+        .th-card-arrow { margin-top: 30px; width: 50px; height: 50px; border-radius: 50%; border: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center; color: var(--accent-dark); transition: all 0.3s; }
+        .th-card:hover .th-card-arrow { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+        @media (max-width: 1100px) { .th-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .th-cards-grid { grid-template-columns: 1fr; } }
+    

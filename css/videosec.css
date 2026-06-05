@@ -1,0 +1,179 @@
+/* CSS STYLES */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Hero Container */
+.tech-hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background Video Styles */
+.tech-video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.tech-video-bg:nth-child(1) {
+    opacity: 1;
+}
+
+.tech-video-bg:nth-child(2) {
+    opacity: 0;
+}
+
+.tech-video-bg.tech-active {
+    opacity: 1;
+}
+
+.tech-video-bg.tech-inactive {
+    opacity: 0;
+}
+
+/* Dark Overlay for Text Readability */
+.tech-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+/* Content Box */
+.tech-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 70%;
+    padding: 2rem;
+}
+
+/* Typography */
+.tech-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ff3a8a 0%, #fff 23%, #00a8ff 50%, #fff 77%, #ff3a8a 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+    line-height: 1.2;
+}
+
+.tech-heading.tech-animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    animation: gradient-move 6s linear infinite;
+}
+
+/* Button Styles */
+.tech-cta-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    margin-top: 2rem;
+    z-index: 1;
+}
+
+.tech-cta-button.tech-animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+
+.tech-cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff3a8a, #00a8ff);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+.tech-cta-button:hover {
+    transform: translateY(-5px);
+    border-color: transparent;
+}
+
+.tech-cta-button:hover::before {
+    left: 0;
+}
+
+.tech-cta-button:active {
+    transform: translateY(-2px);
+}
+
+@keyframes gradient-move {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tech-heading {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-heading {
+        font-size: 1.5rem;
+    }
+}
